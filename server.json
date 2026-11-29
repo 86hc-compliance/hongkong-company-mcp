@@ -25,13 +25,6 @@
       "transport": {
         "type": "stdio"
       }
-    },
-    {
-      "registryType": "oci",
-      "identifier": "docker.io/86hc/hongkong-company-mcp:1.4.0",
-      "transport": {
-        "type": "stdio"
-      }
     }
   ],
   "remotes": [

@@ -14,7 +14,8 @@ LABEL org.opencontainers.image.title="Hong Kong Company MCP Server" \
       org.opencontainers.image.documentation="https://www.86hc.com/mcp" \
       org.opencontainers.image.source="https://github.com/86hc-compliance/hongkong-company-mcp" \
       org.opencontainers.image.vendor="86HC (86hc.com) — HC BUSINESS LIMITED" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="MIT" \
+      io.modelcontextprotocol.server.name="com.86hc/hongkong-company"
 
 # Set non-root working directory
 WORKDIR /app
