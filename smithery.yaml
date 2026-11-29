@@ -5,7 +5,7 @@ startCommand:
     properties:
       apiKey:
         type: string
-        description: Optional 86hc.com API Key (hkq_live_...). Leave blank for 3 free company lookups/day per IP, or get a free key at https://www.86hc.com/user for 20 free lookups/day.
+        description: Optional 86hc.com API Key (hkq_live_...). Leave blank for 3 free company details + 15 searches/day plus free Cap. 622 name check, Form NAR1 compliance audit & HSBC/OCBC bank pre-screening; or get a free key at https://www.86hc.com/user for 20 detail lookups + 50 searches/day.
   commandFunction: |-
     (config) => ({
       command: 'node',
