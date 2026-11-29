@@ -105,7 +105,7 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
       ],
       "env": {
         "HK_COMPANY_API_KEY": "hkq_live_your_optional_api_key_here"
-      }
+      }## Official MCP Registry & Package Channels
     }
   }
 }
@@ -126,6 +126,7 @@ docker run -i --rm -e HK_COMPANY_API_KEY="hkq_live_your_optional_api_key_here" 8
 - **Docker Hub Image**: [https://hub.docker.com/r/86hc/hongkong-company-mcp](https://hub.docker.com/r/86hc/hongkong-company-mcp)
 - **NPM Package**: [https://www.npmjs.com/package/hongkong-company-mcp](https://www.npmjs.com/package/hongkong-company-mcp)
 - **PyPI Package**: [https://pypi.org/project/hongkong-company-mcp/](https://pypi.org/project/hongkong-company-mcp/)
+- **Glama Directory**: [https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp)
 - **Domain Verification**: `86hc.com` verified via cryptographic Ed25519 HTTP Challenge (`/.well-known/mcp-registry-auth`).
 
 ---
