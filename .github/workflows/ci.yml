@@ -1,0 +1,56 @@
+name: CI Smoke Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  smoke-test:
+    name: Validate Node.js & Python MCP Bridges
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Syntax Check
+        run: |
+          node --check index.js
+          python3 -m py_compile server.py
+
+      - name: Stdio JSON-RPC Smoke Test (Node.js & Python)
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+
+          payload = "\n".join([
+              json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "ci", "version": "1.0"}}}),
+              json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}),
+              json.dumps({"jsonrpc": "2.0", "id": 3, "method": "prompts/list", "params": {}}),
+              json.dumps({"jsonrpc": "2.0", "id": 4, "method": "resources/list", "params": {}}),
+          ]) + "\n"
+
+          for cmd in (["node", "index.js"], ["python3", "server.py"]):
+              proc = subprocess.run(cmd, input=payload, text=True, capture_output=True, timeout=30)
+              assert proc.returncode == 0, f"{cmd} failed: {proc.stderr}"
+              lines = [json.loads(line) for line in proc.stdout.strip().splitlines() if line.strip()]
+              by_id = {item["id"]: item for item in lines}
+              assert len(by_id) == 4, f"Expected 4 responses from {cmd}, got {lines}"
+              assert by_id[1]["result"]["serverInfo"]["version"] == "1.4.0", by_id[1]
+              assert len(by_id[2]["result"]["tools"]) == 12, len(by_id[2]["result"]["tools"])
+              assert len(by_id[3]["result"]["prompts"]) == 3, len(by_id[3]["result"]["prompts"])
+              assert len(by_id[4]["result"]["resources"]) == 2, len(by_id[4]["result"]["resources"])
+              print(f"{cmd[0]} smoke test passed: 12 tools, 3 prompts, 2 resources")
+          PY

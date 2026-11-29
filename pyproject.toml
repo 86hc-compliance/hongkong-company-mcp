@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hongkong-company-mcp"
-version = "1.3.2"
-description = "Hong Kong Company MCP Server (com.86hc/hongkong-company) - Search 3.9M+ HK companies (CR No, 8-digit BRN/UBI, UBO, status), order official ICRIS/IRD filings (NAR1, NNC1, CI, BRC, EBRE) & pre-screen HSBC/OCBC corporate bank accounts. Zero-config free trial by 86hc.com."
+version = "1.4.0"
+description = "Hong Kong Company MCP Server (com.86hc/hongkong-company) - Search 3.94M+ HK companies (CR No, 8-digit BRN/UBI, UBO), check Cap. 622 incorporation name availability & NNC1 fees, inspect Annual Return (NAR1) compliance, order official ICRIS/IRD filings & pre-screen HSBC/OCBC bank accounts. Zero-config free trial by 86hc.com."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [
-    { name = "HC Business (恒诚商务)", email = "support@86hc.com" }
+    { name = "86HC (86hc.com) — HC BUSINESS LIMITED", email = "support@86hc.com" }
 ]
 keywords = [
     "mcp",

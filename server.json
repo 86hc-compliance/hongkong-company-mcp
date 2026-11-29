@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.86hc/hongkong-company",
-  "title": "Hong Kong Company Registry & Due Diligence (86hc.com)",
-  "description": "Search 3.9M+ HK companies (CR, 8-digit BRN/UBI, UBO, status), order NAR1/NNC1/BRC filings & pre-screen HSBC/OCBC corporate bank accounts. Free trial.",
-  "version": "1.3.2",
+  "title": "Hong Kong Companies Registry & Due Diligence (86hc.com)",
+  "description": "Search 3.94M+ HK companies, check names, audit NAR1, order filings & pre-screen HSBC/OCBC accounts.",
+  "version": "1.4.0",
   "websiteUrl": "https://www.86hc.com",
   "repository": {
     "url": "https://github.com/86hc-compliance/hongkong-company-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "hongkong-company-mcp",
-      "version": "1.3.2",
+      "version": "1.4.0",
       "transport": {
         "type": "stdio"
       }
@@ -21,7 +21,14 @@
     {
       "registryType": "pypi",
       "identifier": "hongkong-company-mcp",
-      "version": "1.3.2",
+      "version": "1.4.0",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/86hc/hongkong-company-mcp:1.4.0",
       "transport": {
         "type": "stdio"
       }
@@ -34,7 +41,7 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "Optional 86hc.com API Key (hkq_live_...). Enjoy 3 free company queries/day per IP & direct Stripe filing orders without a key, or obtain a free key at https://www.86hc.com/user for 20 free queries/day.",
+          "description": "Optional 86hc.com API Key (hkq_live_...). Enjoy 3 free company detail lookups & 15 searches/day without a key, or obtain a free key at https://www.86hc.com/user for 20 detail lookups & 50 searches/day.",
           "isRequired": false,
           "isSecret": true
         }

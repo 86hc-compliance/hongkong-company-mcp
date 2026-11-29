@@ -1,7 +1,7 @@
 {
   "name": "hongkong-company-mcp",
-  "version": "1.3.2",
-  "description": "Hong Kong Company MCP Server (com.86hc/hongkong-company) - Search 3.9M+ HK companies (CR No, 8-digit BRN/UBI, UBO, status), order official ICRIS/IRD filings (NAR1, NNC1, CI, BRC, EBRE) & pre-screen HSBC/OCBC corporate bank accounts. Zero-config free trial by 86hc.com.",
+  "version": "1.4.0",
+  "description": "Hong Kong Company MCP Server (com.86hc/hongkong-company) - Search 3.94M+ HK companies (CR No, 8-digit BRN/UBI, UBO), check Cap. 622 incorporation name availability & NNC1 fees, inspect Annual Return (NAR1) compliance, order official ICRIS/IRD filings & pre-screen HSBC/OCBC bank accounts. Zero-config free trial by 86hc.com.",
   "mcpName": "com.86hc/hongkong-company",
   "main": "index.js",
   "bin": {
@@ -11,7 +11,8 @@
     "index.js",
     "server.py",
     "server.json",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "start": "node index.js"
@@ -38,10 +39,10 @@
     "nnc1",
     "brn"
   ],
-  "author": "HC Business (恒诚商务) <support@86hc.com> (https://www.86hc.com)",
+  "author": "86HC (86hc.com) — HC BUSINESS LIMITED <support@86hc.com> (https://www.86hc.com)",
   "license": "MIT",
   "homepage": "https://www.86hc.com",
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">=18.0.0"
   }
 }
