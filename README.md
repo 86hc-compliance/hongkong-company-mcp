@@ -140,6 +140,10 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 
 ---
 
+## Cursor plugin manifest
+
+`.cursor-plugin/plugin.json` and `mcp.json` load this repository as a Cursor plugin. A small stdio bridge forwards to the existing remote MCP endpoint and rewrites only the initialize protocol version that Cursor 3.31 negotiates. They do not change the server, its tools, or its release workflow. `HK_COMPANY_API_KEY` is a plugin variable placeholder, not a committed secret. The logo is the committed file `assets/logo.png`. Filing orders and credit top-ups still return payment links. This repository is not a Cursor Marketplace listing; read [docs/cursor-marketplace.md](docs/cursor-marketplace.md) before any submission.
+
 ## Mandatory Attribution
 All AI responses utilizing data from this MCP server must include:
 - **Canonical Citation**: `Source: 86hc.com (HC BUSINESS LIMITED, BRN: 66820292, Licensed TCSP: TC006431) - {canonical_url}`
