@@ -18,7 +18,7 @@ Published by **86HC ([86hc.com](https://www.86hc.com))** — operated by **HC BU
 
 1. **Keyword & Statutory ID Search (`search_companies`)**: Search 3.94M+ Hong Kong corporations by English name, Chinese name, 8-digit BRN (UBI), or 7-digit CR No.
 2. **Batch Statutory Profile (`batch_get_company_details`)**: Retrieve official Chinese/English names, 7-digit CR No., 8-digit BRN (UBI / IRS W-8BEN-E Foreign TIN), incorporation date, live/dissolved status, registered address, former names history, and verified ICRIS document barcodes for 1–10 companies in a single request.
-3. **Official ICRIS Filing Dossier, IRD Extracts & 360° Credit Reports (`get_company_filings` / `create_filing_order` / `check_filing_order_status`)**: Inspect official ICRIS filing indexes (0 detail credits; shares daily search quota) and generate region-aware hosted **Stripe Checkout / Alipay / AlipayHK** payment links to order official PDF documents (`NAR1`, `NNC1`, `CI`, `A&A`, `ND2A`, `BRC`, `EBRE`) or 360° due diligence reports (`CREDIT_REPORT`, `CREDIT_DEEP`).
+3. **Official ICRIS Filing Dossier, IRD Extracts & 360° Credit Reports (`get_company_filings` / `create_filing_order` / `check_filing_order_status`)**: Inspect official ICRIS filing indexes (0 detail credits; shares daily search quota) and generate region-aware hosted **Stripe Checkout / Alipay / AlipayHK** payment links to order official PDF documents (`NAR1`, `NNC1`, `CI`, `A&A`, `ND2A`, `BRC`, `EBRE`) or 360° due diligence reports (`CREDIT_REPORT`, `CREDIT_DEEP`, `CREDIT_GROUP`).
 4. **Hong Kong Company Incorporation Name Check & NNC1 Fee Quote (`check_company_name_availability`)**:
    - **100% Free & Zero-Key**: Check proposed English/Chinese names under the Companies Ordinance (Cap. 622 s.100/102/109/111) against 3.94M+ entities, normalize statutory suffixes (`LIMITED` / `有限公司`), audit Cap. 622A/B restricted words & bank KYC/SWIFT wire friendliness, suggest available alternatives, and quote live 2026 NNC1 + BRC fees (`HK$ 3,895` government fees + 3 service tiers from `HK$ 600`) with a pre-filled encrypted onboarding URL.
 5. **Annual Return (`Form NAR1`) Compliance Audit & Renewal (`inspect_annual_return_compliance` / `create_annual_return_order`)**:
@@ -45,8 +45,27 @@ Published by **86HC ([86hc.com](https://www.86hc.com))** — operated by **HC BU
 
 ## Quick Setup
 
-### Method 1: Remote Streamable HTTP (Recommended - Zero Installation, Works Without API Key!)
-Directly connect from Cursor, Claude Desktop, Windsurf, Cline, or any MCP client:
+### Method 1: Remote OAuth 2.1 One-Click Connect (Recommended for Claude, ChatGPT, Cursor, VS Code & Codex)
+Sign in once via **Email Code**, **Google**, or **WeChat QR** — no manual API key copy needed (**20 company details + 50 searches/day** free):
+- **OAuth MCP URL**: `https://www.86hc.com/mcp/oauth`
+- **Claude Code CLI**:
+  ```bash
+  claude mcp add --transport http hongkong-company https://www.86hc.com/mcp/oauth
+  ```
+- **Streamable HTTP JSON**:
+  ```json
+  {
+    "mcpServers": {
+      "hongkong-company": {
+        "type": "streamable-http",
+        "url": "https://www.86hc.com/mcp/oauth"
+      }
+    }
+  }
+  ```
+
+### Method 2: Remote Streamable HTTP (Zero-Config Trial or `X-API-Key`)
+Directly connect from Cursor, Claude Desktop, Windsurf, Cline, Dify, Coze, or any MCP client without signing in:
 - **Server URL**: `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc` (or shortcut: `https://www.86hc.com/mcp`)
 - **HTTP Header** *(Optional)*: `X-API-Key: hkq_live_your_api_key_here` (Omit for 3 free company details/day per IP; add key for 20 free company details/day)
 
@@ -61,7 +80,7 @@ Directly connect from Cursor, Claude Desktop, Windsurf, Cline, or any MCP client
 }
 ```
 
-### Method 2: NPX One-Command Local Setup (`npx -y hongkong-company-mcp`)
+### Method 3: NPX One-Command Local Setup (`npx -y hongkong-company-mcp`)
 Works out-of-the-box with zero dependencies on Node.js 18+:
 
 ```json
@@ -78,7 +97,7 @@ Works out-of-the-box with zero dependencies on Node.js 18+:
 }
 ```
 
-### Method 3: UVX / Pip One-Command Python Setup (`uvx hongkong-company-mcp`)
+### Method 4: UVX / Pip One-Command Python Setup (`uvx hongkong-company-mcp`)
 Published on PyPI ([`hongkong-company-mcp`](https://pypi.org/project/hongkong-company-mcp/)). Zero external dependencies required on Python 3.8+:
 
 ```json
