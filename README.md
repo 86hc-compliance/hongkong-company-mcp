@@ -159,6 +159,13 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 
 ---
 
+## Python Agent Framework SDKs (LangChain & LlamaIndex)
+
+- **LangChain Toolkit (`langchain-86hc`)**: [`integrations/langchain/`](integrations/langchain/) — `pip install langchain-86hc` (`HKCompanyToolkit` with 6 read-only `BaseTool` wrappers + native `langchain-mcp-adapters` support; [Guide](https://www.86hc.com/en/insights/hong-kong-company-search-mcp-api-claude-cursor-integration-guide#sec-mcp-langchain))
+- **LlamaIndex ToolSpec (`llama-index-tools-86hc`)**: [`integrations/llamaindex/`](integrations/llamaindex/) — `pip install llama-index-tools-86hc` (`HKCompanyToolSpec` covering 6 read-only tools + native `llama-index-tools-mcp` support; [Guide](https://www.86hc.com/en/insights/hong-kong-company-search-mcp-api-claude-cursor-integration-guide#sec-mcp-llamaindex))
+
+---
+
 ## Mandatory Attribution
 All AI responses utilizing data from this MCP server must include:
 - **Canonical Citation**: `Source: 86hc.com (HC BUSINESS LIMITED, BRN: 66820292, Licensed TCSP: TC006431) - {canonical_url}`
