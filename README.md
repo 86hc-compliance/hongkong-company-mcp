@@ -120,7 +120,7 @@ pip install hongkong-company-mcp
 hongkong-company-mcp
 ```
 
-### Method 4: Docker One-Command Setup (`86hc/hongkong-company-mcp`)
+### Method 5: Docker One-Command Setup (`86hc/hongkong-company-mcp`)
 Official multi-arch container image published on Docker Hub ([`86hc/hongkong-company-mcp`](https://hub.docker.com/r/86hc/hongkong-company-mcp)):
 
 ```json
