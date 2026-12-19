@@ -8,6 +8,7 @@
 [![NPM Version](https://img.shields.io/npm/v/hongkong-company-mcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/hongkong-company-mcp)
 [![PyPI Version](https://img.shields.io/pypi/v/hongkong-company-mcp?style=flat-square&color=3775a9)](https://pypi.org/project/hongkong-company-mcp/)
 [![Docker Image](https://img.shields.io/docker/v/86hc/hongkong-company-mcp?style=flat-square&color=2496ed&logo=docker)](https://hub.docker.com/r/86hc/hongkong-company-mcp)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-86HC%20Extension-1d6ff2.svg?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/86hc-%E2%80%94-hong-kong-company/pamnjmmebloibgekoojbobbaoocockki)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-86hc--compliance%2Fhongkong--company--mcp-24292f.svg?style=flat-square)](https://github.com/86hc-compliance/hongkong-company-mcp)
 [![86hc-compliance/hongkong-company-mcp MCP server](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp/badges/score.svg)](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp)
 
@@ -37,7 +38,7 @@
 
 ## 快速接入指南
 
-> 完整图文与复制按钮请查阅 [香港公司查册 MCP 与 OpenAPI 官方接入指南](https://www.86hc.com/insights/hong-kong-company-search-mcp-api-claude-cursor-integration-guide) 或前往 [香港公司查册中心](https://www.86hc.com/company-search) 与 [商业尽职调查专区](https://www.86hc.com/due-diligence)。
+> 完整图文与复制按钮请查阅 [香港公司查册 MCP 与 OpenAPI 官方接入指南](https://www.86hc.com/insights/hong-kong-company-search-mcp-api-claude-cursor-integration-guide) 或前往 [香港公司查册中心](https://www.86hc.com/company-search) 与 [商业尽职调查专区](https://www.86hc.com/due-diligence)。若需在浏览器零代码划词查册，可直接安装 [Chrome Web Store 官方插件（86HC — Hong Kong Company & BRN Lookup）](https://chromewebstore.google.com/detail/86hc-%E2%80%94-hong-kong-company/pamnjmmebloibgekoojbobbaoocockki)。
 
 ### 方式一：远程 OAuth 2.1 一键连接（推荐 Claude、ChatGPT、Cursor、VS Code、Codex）
 支持邮箱验证码、Google 或微信扫码一次授权，免手工复制密钥（每日免费 **20 家详情 + 50 次检索**）：
