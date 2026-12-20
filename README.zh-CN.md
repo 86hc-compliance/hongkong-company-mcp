@@ -2,6 +2,8 @@
 
 # 香港公司查册与法定合规 MCP Server（`com.86hc/hongkong-company`）
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-86hc-compliance-hongkong-company-mcp-78e1f745/badge.svg)](https://www.tensorblock.co/mcp/servers/github-86hc-compliance-hongkong-company-mcp-78e1f745)
+
 <!-- mcp-name: com.86hc/hongkong-company -->
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.86hc%2Fhongkong--company-1d6ff2.svg?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers/com.86hc%2Fhongkong-company/versions/latest)

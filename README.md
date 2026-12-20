@@ -12,6 +12,8 @@
 [![GitHub Repository](https://img.shields.io/badge/GitHub-86hc--compliance%2Fhongkong--company--mcp-24292f.svg?style=flat-square)](https://github.com/86hc-compliance/hongkong-company-mcp)
 [![86hc-compliance/hongkong-company-mcp MCP server](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp/badges/score.svg)](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-86hc-compliance-hongkong-company-mcp-78e1f745/badge.svg)](https://www.tensorblock.co/mcp/servers/github-86hc-compliance-hongkong-company-mcp-78e1f745)
+
 **Hong Kong Corporate Holographic Intelligence & Statutory Dossier MCP Server**  
 Published by **86HC ([86hc.com](https://www.86hc.com))** — operated by **HC BUSINESS LIMITED (恒诚商务有限公司 · BRN: `66820292` · Licensed TCSP: `TC006431` · HKGCC Full Member: `HKH0982`)**
 
