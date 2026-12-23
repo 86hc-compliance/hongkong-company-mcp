@@ -9,6 +9,7 @@
 [![PyPI Version](https://img.shields.io/pypi/v/hongkong-company-mcp?style=flat-square&color=3775a9)](https://pypi.org/project/hongkong-company-mcp/)
 [![Docker Image](https://img.shields.io/docker/v/86hc/hongkong-company-mcp?style=flat-square&color=2496ed&logo=docker)](https://hub.docker.com/r/86hc/hongkong-company-mcp)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-86HC%20Extension-1d6ff2.svg?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/86hc-%E2%80%94-hong-kong-company/pamnjmmebloibgekoojbobbaoocockki)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox%20Add--ons-86HC%20Extension-ff7139.svg?style=flat-square&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/86hc-hk-company-brn-lookup/)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-86hc--compliance%2Fhongkong--company--mcp-24292f.svg?style=flat-square)](https://github.com/86hc-compliance/hongkong-company-mcp)
 [![86hc-compliance/hongkong-company-mcp MCP server](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp/badges/score.svg)](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp)
 
@@ -38,7 +39,7 @@
 
 ## 快速接入指南
 
-> 完整图文与复制按钮请查阅 [香港公司查册 MCP 与 OpenAPI 官方接入指南](https://www.86hc.com/insights/hong-kong-company-search-mcp-api-claude-cursor-integration-guide) 或前往 [香港公司查册中心](https://www.86hc.com/company-search) 与 [商业尽职调查专区](https://www.86hc.com/due-diligence)。若需在浏览器零代码划词查册，可直接安装 [Chrome Web Store 官方插件（86HC — Hong Kong Company & BRN Lookup）](https://chromewebstore.google.com/detail/86hc-%E2%80%94-hong-kong-company/pamnjmmebloibgekoojbobbaoocockki)。
+> 完整图文与复制按钮请查阅 [香港公司查册 MCP 与 OpenAPI 官方接入指南](https://www.86hc.com/insights/hong-kong-company-search-mcp-api-claude-cursor-integration-guide) 或前往 [香港公司查册中心](https://www.86hc.com/company-search) 与 [商业尽职调查专区](https://www.86hc.com/due-diligence)。若需在浏览器零代码划词查册，可直接安装官方插件 **86HC — Hong Kong Company & BRN Lookup**：[Chrome Web Store](https://chromewebstore.google.com/detail/86hc-%E2%80%94-hong-kong-company/pamnjmmebloibgekoojbobbaoocockki) ｜ [Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/86hc-hk-company-brn-lookup/)。
 
 ### 方式一：远程 OAuth 2.1 一键连接（推荐 Claude、ChatGPT、Cursor、VS Code、Codex）
 支持邮箱验证码、Google 或微信扫码一次授权，免手工复制密钥（每日免费 **20 家详情 + 50 次检索**）：
@@ -83,7 +84,7 @@
 ### 方式四：扣子（Coze）/ 豆包 / Dify 平台接入
 - **专属 OpenAPI 3.0.1 地址**：`https://www.86hc.com/wp-json/hkquery/v1/mcp/openapi.json?format=coze`
 - **扣子（Coze.cn）**：在「资源库 -> 插件 -> 创建插件」中选择从 OpenAPI 导入，鉴权选「无需授权」（可选配请求头 `X-API-Key`），系统已内置基于 `x-coze-user-id` 的终端用户隔离配额。如需纯只读版以适配国内商店快速上架，可使用仓库内整理好的 `integrations/coze/openapi-coze-readonly-zh.json`（保留 6 项免费只读查询接口）。
-- **Dify**：支持在「工具 -> 自定义工具」导入上述 OpenAPI 地址，或使用 `integrations/dify/` 目录下的原生 Dify 插件源码与 `.difypkg` 包。
+- **Dify**：推荐直接安装 [Dify 官方插件市场 — 香港企业查册与商业尽调 (86HC)](https://marketplace.dify.ai/plugin/86hc-compliance/hongkong_company)（`v1.0.1`，免 Key 可试用），亦支持在「工具 -> 自定义工具」导入上述 OpenAPI 地址，或使用 `integrations/dify/` 目录下的原生 Dify 插件源码与 `.difypkg` 包。
 
 ### 方式五：本地 STDIO 运行（NPX / UVX / Docker）
 

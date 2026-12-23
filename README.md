@@ -9,6 +9,7 @@
 [![PyPI Version](https://img.shields.io/pypi/v/hongkong-company-mcp?style=flat-square&color=3775a9)](https://pypi.org/project/hongkong-company-mcp/)
 [![Docker Image](https://img.shields.io/docker/v/86hc/hongkong-company-mcp?style=flat-square&color=2496ed&logo=docker)](https://hub.docker.com/r/86hc/hongkong-company-mcp)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-86HC%20Extension-1d6ff2.svg?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/86hc-%E2%80%94-hong-kong-company/pamnjmmebloibgekoojbobbaoocockki)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox%20Add--ons-86HC%20Extension-ff7139.svg?style=flat-square&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/86hc-hk-company-brn-lookup/)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-86hc--compliance%2Fhongkong--company--mcp-24292f.svg?style=flat-square)](https://github.com/86hc-compliance/hongkong-company-mcp)
 [![86hc-compliance/hongkong-company-mcp MCP server](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp/badges/score.svg)](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp)
 
@@ -48,7 +49,7 @@ Published by **86HC ([86hc.com](https://www.86hc.com))** — operated by **HC BU
 
 ## Quick Setup
 
-> **Zero-Code Browser Lookup**: Prefer checking Hong Kong companies directly in Chrome without an IDE? Install the official **[86HC — Hong Kong Company & BRN Lookup](https://chromewebstore.google.com/detail/86hc-%E2%80%94-hong-kong-company/pamnjmmebloibgekoojbobbaoocockki)** extension from the Chrome Web Store for right-click text lookup and a trilingual (`EN / 繁 / 简`) toolbar popup.
+> **Zero-Code Browser Lookup**: Prefer checking Hong Kong companies directly in your browser without an IDE? Install the official **86HC — Hong Kong Company & BRN Lookup** extension from the **[Chrome Web Store](https://chromewebstore.google.com/detail/86hc-%E2%80%94-hong-kong-company/pamnjmmebloibgekoojbobbaoocockki)** or **[Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/86hc-hk-company-brn-lookup/)** for right-click text lookup and a trilingual (`EN / 繁 / 简`) toolbar popup.
 
 ### Method 1: Remote OAuth 2.1 One-Click Connect (Recommended for Claude, ChatGPT, Cursor, VS Code & Codex)
 Sign in once via **Email Code**, **Google**, or **WeChat QR** — no manual API key copy needed (**20 company details + 50 searches/day** free):
