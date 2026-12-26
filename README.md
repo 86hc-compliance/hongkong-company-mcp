@@ -22,7 +22,7 @@ Published by **86HC ([86hc.com](https://www.86hc.com))** — operated by **HC BU
 
 1. **Keyword & Statutory ID Search (`search_companies`)**: Search 3.94M+ Hong Kong corporations by English name, Chinese name, 8-digit BRN (UBI), or 7-digit CR No.
 2. **Batch Statutory Profile (`batch_get_company_details`)**: Retrieve official Chinese/English names, 7-digit CR No., 8-digit BRN (UBI / IRS W-8BEN-E Foreign TIN), incorporation date, live/dissolved status, registered address, former names history, and verified ICRIS document barcodes for 1–10 companies in a single request.
-3. **Official ICRIS Filing Dossier, IRD Extracts & 360° Credit Reports (`get_company_filings` / `create_filing_order` / `check_filing_order_status`)**: Inspect official ICRIS filing indexes (0 detail credits; shares daily search quota) and generate region-aware hosted **Stripe Checkout / Alipay / AlipayHK** payment links to order official PDF documents (`NAR1`, `NNC1`, `CI`, `A&A`, `ND2A`, `BRC`, `EBRE`) or 360° due diligence reports (`CREDIT_REPORT`, `CREDIT_DEEP`, `CREDIT_GROUP`).
+3. **Official ICRIS Filing Dossier, IRD Extracts & 360° Credit Reports (`get_company_filings` / `create_filing_order` / `check_filing_order_status`)**: Inspect official ICRIS filing indexes (0 detail credits; shares daily search quota) and generate region-aware hosted **Stripe Checkout / Alipay / AlipayHK** payment links to order official PDF documents (`NAR1`, `NNC1`, `CI`, Articles of Association, `ND2A`, `BRC`, `EBRE`) or 360° due diligence reports (`CREDIT_REPORT`, `CREDIT_DEEP`, `CREDIT_GROUP`).
 4. **Hong Kong Company Incorporation Name Check & NNC1 Fee Quote (`check_company_name_availability`)**:
    - **100% Free & Zero-Key**: Check proposed English/Chinese names under the Companies Ordinance (Cap. 622 s.100/102/109/111) against 3.94M+ entities, normalize statutory suffixes (`LIMITED` / `有限公司`), audit Cap. 622A/B restricted words & bank KYC/SWIFT wire friendliness, suggest available alternatives, and quote live 2026 NNC1 + BRC fees (`HK$ 3,895` government fees + 3 service tiers from `HK$ 600`) with a pre-filled encrypted onboarding URL.
 5. **Annual Return (`Form NAR1`) Compliance Audit & Renewal (`inspect_annual_return_compliance` / `create_annual_return_order`)**:
@@ -162,6 +162,18 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 - **PyPI Package**: [https://pypi.org/project/hongkong-company-mcp/](https://pypi.org/project/hongkong-company-mcp/)
 - **Glama Directory**: [https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp)
 - **Domain Verification**: `86hc.com` verified via cryptographic Ed25519 HTTP Challenge (`/.well-known/mcp-registry-auth`).
+
+---
+
+## 中文速览（香港公司查询 / 商业登记证查册 MCP）
+
+完整接入文档（含 Cherry Studio、FastGPT、扣子 Coze、Dify 与本地 Docker 示例）请查阅 [`README.zh-CN.md`](./README.zh-CN.md)。
+
+- **香港公司查询与批量核验**：通过 `search_companies` 与 `batch_get_company_details` 检索 394 万+ 仍注册及已解散香港法团（支持中文名、英文名、8 位商业登记号码 BRN / 唯一业务识别码 UBI 或 2023-12-26 前签发的 7 位公司编号 CR No.）。
+- **美国税表 `W-8BEN-E` 与商业登记证核对**：明确区分 8 位 BRN（税务编号 Foreign TIN）与 7 位公司编号，避免混用。
+- **公司注册处（ICRIS）官方存档索引**：通过 `get_company_filings` 查询具备真实条形码的 `NAR1`、`NNC1`、`ND2A`、公司注册证明书（`CI`）与组织章程细则索引。
+- **免费合规工具（零点数消耗）**：支持香港公司拟用名查重（`check_company_name_availability`）、周年申报表 `Form NAR1` 到期与较高登记费用核算（`inspect_annual_return_compliance`）及香港商业银行开户资格预评估（`assess_bank_account_eligibility`）。
+- **快速接入**：远程 Streamable HTTP 免 Key 试用端点 `https://www.86hc.com/mcp`；OAuth 2.1 一键连接端点 `https://www.86hc.com/mcp/oauth`；本地 STDIO 运行命令 `npx -y hongkong-company-mcp`。
 
 ---
 
