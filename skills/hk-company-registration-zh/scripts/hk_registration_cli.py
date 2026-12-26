@@ -3,8 +3,8 @@
 
 安全与隐私设计：
 - fee-quote 与 building-check 为 100% 本地离线运算（仅只读同包 data/hk-buildings-top50.json），零联网。
-- name-check 仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送拟用公司名称。
-- 无付费下单或个人证件上传功能，不读写任何本地用户文件，无 subprocess / shell 调用。
+- name-check 仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送拟用公司名称，并禁止 HTTP 3xx 重定向。
+- 仅使用 Python 3 标准库，无外部进程调用；无付费下单或个人证件上传功能，不读写任何本地用户文件。
 """
 
 from __future__ import annotations
@@ -21,6 +21,20 @@ from typing import Any
 RPC_URL = "https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc"
 BUILDINGS_PATH = Path(__file__).resolve().parent.parent / "data" / "hk-buildings-top50.json"
 TIMEOUT_SECONDS = 25
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Block HTTP 3xx redirects so payloads and optional Bearer headers never leave 86hc.com."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(
+            req.full_url,
+            code,
+            f"Blocked HTTP redirect ({code}) to prevent credential or payload forwarding",
+            headers,
+            fp,
+        )
+
 
 SERVICE_TIERS = {
     "self": {"code": "INC_TIER_600", "label": "线上自助办理档（电邮支持）", "service_fee_hkd": 600},
@@ -106,7 +120,7 @@ def call_name_check(name_en: str, name_zh: str, lang: str) -> int:
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "86HC-Registration-ZH-Skill/1.0.1 (+https://www.86hc.com/company-incorporation)",
+        "User-Agent": "86HC-Registration-ZH-Skill/1.0.2 (+https://www.86hc.com/company-incorporation)",
     }
     api_key = (os.environ.get("HC86_API_KEY") or os.environ.get("HK_COMPANY_API_KEY") or "").strip()
     if api_key:
@@ -123,8 +137,9 @@ def call_name_check(name_en: str, name_zh: str, lang: str) -> int:
     ).encode("utf-8")
 
     req = urllib.request.Request(RPC_URL, data=payload, headers=headers, method="POST")
+    opener = urllib.request.build_opener(_NoRedirectHandler())
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+        with opener.open(req, timeout=TIMEOUT_SECONDS) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
         print(json.dumps({"error": f"HTTP {exc.code}", "reason": str(exc.reason)}, ensure_ascii=False, indent=2), file=sys.stderr)

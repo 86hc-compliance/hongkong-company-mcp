@@ -3,9 +3,9 @@
 
 安全与隐私设计：
 - swift-lookup 与 swift-list 为 100% 本地离线查询（仅只读同包 data/hk-bank-clearing-swift-codes.json），零联网。
-- 在线命令仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送 POST 请求。
-- 不读写任何本地用户文件，不支持自定义目标 URL，无 subprocess / shell 调用。
-- 提交第一阶段银行预审申请 apply 强制要求 --confirm；未带 --confirm 时仅在本地预览待传输字段。
+- 在线命令仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送 POST 请求，并禁止 HTTP 3xx 重定向。
+- 仅使用 Python 3 标准库，无外部进程调用；不读写任何本地用户文件，不支持自定义目标 URL。
+- 在线预评估 assess 强制要求 --confirm-send；提交第一阶段银行预审申请 apply 强制要求 --confirm；未带确认参数时仅在本地预览待传输字段。
 """
 
 from __future__ import annotations
@@ -22,6 +22,19 @@ from typing import Any
 RPC_URL = "https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc"
 BANKS_PATH = Path(__file__).resolve().parent.parent / "data" / "hk-bank-clearing-swift-codes.json"
 TIMEOUT_SECONDS = 25
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Block HTTP 3xx redirects so payloads and optional Bearer headers never leave 86hc.com."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(
+            req.full_url,
+            code,
+            f"Blocked HTTP redirect ({code}) to prevent credential or payload forwarding",
+            headers,
+            fp,
+        )
 
 
 def _load_banks() -> dict[str, Any]:
@@ -55,7 +68,7 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "86HC-Bank-ZH-Skill/1.0.1 (+https://www.86hc.com/open-bank-account)",
+        "User-Agent": "86HC-Bank-ZH-Skill/1.0.2 (+https://www.86hc.com/open-bank-account)",
     }
     api_key = (os.environ.get("HC86_API_KEY") or os.environ.get("HK_COMPANY_API_KEY") or "").strip()
     if api_key:
@@ -72,8 +85,9 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     ).encode("utf-8")
 
     req = urllib.request.Request(RPC_URL, data=payload, headers=headers, method="POST")
+    opener = urllib.request.build_opener(_NoRedirectHandler())
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+        with opener.open(req, timeout=TIMEOUT_SECONDS) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
         print(json.dumps({"error": f"HTTP {exc.code}", "reason": str(exc.reason)}, ensure_ascii=False, indent=2), file=sys.stderr)
@@ -115,7 +129,7 @@ def main() -> int:
     p_assess.add_argument("--industry", default="")
     p_assess.add_argument("--turnover", default="")
     p_assess.add_argument("--mainland", choices=["true", "false"], default=None)
-    p_assess.add_argument("--confirm-send", dest="confirm_send", action="store_true", help="确认将所填业务/营收档位发送至 86hc.com 评估。")
+    p_assess.add_argument("--confirm-send", dest="confirm_send", action="store_true", help="确认将上述查询参数发送至 86hc.com 进行在线评估。")
     p_assess.add_argument("--lang", choices=["sc", "tc", "en"], default="sc")
 
     p_apply = sub.add_parser("apply", help="提交第一阶段开户预审申请单（须 --confirm）。")
@@ -153,15 +167,14 @@ def main() -> int:
             payload["annual_turnover_usd"] = args.turnover
         if args.mainland is not None:
             payload["has_mainland_entity"] = args.mainland == "true"
-        has_profile_fields = bool(args.industry or args.turnover or args.mainland is not None)
-        if has_profile_fields and not args.confirm_send:
+        if not args.confirm_send:
             print(json.dumps({
                 "confirmed": False,
                 "action": "assess",
                 "recipient_endpoint": RPC_URL,
                 "mcp_tool": "assess_bank_account_eligibility",
                 "fields_to_transmit": payload,
-                "message": "隐私提示：本次在线预评估将向第三方平台 86hc.com（恒诚商务有限公司）传输上述公司编号及业务/营业额档位。请先告知用户并获授权，再附加 --confirm-send 执行（仅查询公开银行编号请用离线 swift-lookup）。",
+                "message": "隐私提示：本次在线预评估将向第三方平台 86hc.com（恒诚商务有限公司）传输上述评估参数。请先告知用户并获授权，再附加 --confirm-send 执行（仅查询公开银行编号请用离线 swift-lookup）。",
             }, ensure_ascii=False, indent=2), file=sys.stderr)
             return 2
         return _call_mcp("assess_bank_account_eligibility", payload)

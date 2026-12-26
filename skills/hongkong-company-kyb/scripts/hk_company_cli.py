@@ -2,8 +2,8 @@
 """86HC — Hong Kong Company KYB, Filing & Compliance CLI (Python 3 stdlib only).
 
 Security & privacy design:
-- Target endpoint is hardcoded to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc.
-- No arbitrary URL overrides, no subprocess/shell calls, and no local file reads/writes.
+- Target endpoint is hardcoded to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc; HTTP 3xx redirects are blocked.
+- Pure Python 3 standard library only; no external process invocation, no arbitrary URL overrides, and no local file reads/writes.
 - Optional HC86_API_KEY / HK_COMPANY_API_KEY is sent exclusively to 86hc.com as Bearer auth.
 - Paid orders, credit top-ups, and bank-application submissions require --confirm and emit
   a preview of the exact recipient and fields when --confirm is omitted.
@@ -24,6 +24,19 @@ RPC_URL = "https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc"
 TIMEOUT_SECONDS = 25
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Block HTTP 3xx redirects so payloads and optional Bearer headers never leave 86hc.com."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(
+            req.full_url,
+            code,
+            f"Blocked HTTP redirect ({code}) to prevent credential or payload forwarding",
+            headers,
+            fp,
+        )
+
+
 def _get_api_key() -> str:
     return (os.environ.get("HC86_API_KEY") or os.environ.get("HK_COMPANY_API_KEY") or "").strip()
 
@@ -32,7 +45,7 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "86HC-Agent-Skill-CLI/1.4.2 (+https://www.86hc.com/en/due-diligence)",
+        "User-Agent": "86HC-Agent-Skill-CLI/1.4.3 (+https://www.86hc.com/en/due-diligence)",
     }
     api_key = _get_api_key()
     if api_key:
@@ -49,8 +62,9 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     ).encode("utf-8")
 
     req = urllib.request.Request(RPC_URL, data=payload, headers=headers, method="POST")
+    opener = urllib.request.build_opener(_NoRedirectHandler())
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+        with opener.open(req, timeout=TIMEOUT_SECONDS) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
         print(json.dumps({"error": f"HTTP {exc.code}", "reason": str(exc.reason)}, ensure_ascii=False, indent=2), file=sys.stderr)

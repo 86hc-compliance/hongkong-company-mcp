@@ -1,13 +1,12 @@
 ---
 name: hongkong-company-kyb
 description: Search 3.94M+ Hong Kong companies, verify 8-digit BRN/UBI (IRS Form W-8BEN-E Foreign TIN), inspect Form NAR1 Annual Return deadlines, check Cap. 622 incorporation names, pre-screen HSBC/OCBC bank eligibility, and inspect official ICRIS filing indexes via 86HC MCP (zero-key free tier). Also supports, strictly after explicit user confirmation and --confirm, creating paid HKD ICRIS filing or Form NAR1 renewal orders, generating Alipay/Stripe payment or API credit top-up links, and submitting Stage 1 bank pre-screening applications transmitting applicant contact details to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc.
-version: 1.4.2
+version: 1.4.3
 license: MIT
 homepage: https://www.86hc.com/en/due-diligence
 permissions:
   - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
-  - "file: none (does not read or write local user files)"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc"
+  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc (HTTP 3xx redirects blocked)"
   - "execution: local Python 3 stdlib CLI (scripts/hk_company_cli.py); paid orders, credit top-ups, and application submissions require explicit user confirmation and --confirm"
 ---
 
@@ -19,7 +18,7 @@ Verify Hong Kong corporate counterparties, check proposed company names under th
 
 ## 1. Data Transmission & Privacy Notice
 
-- **Recipient**: All online commands transmit HTTPS POST JSON-RPC 2.0 payloads exclusively to **HC BUSINESS LIMITED (`https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc`)**. The CLI reads or writes **no local user files** and does not accept arbitrary endpoint URLs.
+- **Recipient**: All online commands transmit HTTPS POST JSON-RPC 2.0 payloads exclusively to **HC BUSINESS LIMITED (`https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc`)**. The CLI reads or writes **no local user files** and does not accept arbitrary endpoint URLs. HTTP 3xx redirects are strictly disabled so payloads and optional Bearer tokens never leave `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc`.
 - **Exact transmitted fields**:
   - Public lookups (`search`, `details`, `filings`, `name-check`, `annual-return`, `order-status`, `credits check_balance`): search query / company identifier / proposed name / order SN / optional `HC86_API_KEY`.
   - Bank assessment (`bank-assess`): company identifier, target bank, and optional non-public profile fields (`industry`, `annual_turnover_usd`, `has_mainland_entity`). **Inform the user before sending non-public business or turnover details.**
@@ -37,7 +36,7 @@ Verify Hong Kong corporate counterparties, check proposed company names under th
 | **Bundled Zero-Dep Python CLI** | `python3 scripts/hk_company_cli.py <command>` | Zero-Key free tier (optional `HC86_API_KEY`) |
 | **Local STDIO (NPX, pinned)** | `npx -y hongkong-company-mcp@1.4.0` | Optional `HC86_API_KEY` |
 | **Local STDIO (UVX / PyPI, pinned)** | `uvx hongkong-company-mcp==1.4.0` | Optional `HC86_API_KEY` |
-| **Docker Container (pinned)** | `docker run -i 86hc/hongkong-company-mcp:1.4.0` | Optional `HC86_API_KEY` |
+| **Docker Container (pinned)** | [86hc/hongkong-company-mcp:1.4.0 on Docker Hub](https://hub.docker.com/r/86hc/hongkong-company-mcp) | Optional `HC86_API_KEY` |
 | **OpenAPI 3.1.0 Spec** | `https://www.86hc.com/wp-json/hkquery/v1/mcp/openapi.json` | ChatGPT Actions / Dify / HTTP workflows |
 
 ### Daily Quota Tiers

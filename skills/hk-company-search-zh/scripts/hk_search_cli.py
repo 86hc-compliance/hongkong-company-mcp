@@ -3,8 +3,8 @@
 
 安全与隐私设计：
 - validate-id 为 100% 本地离线校验，零联网。
-- 在线命令仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送 POST 请求。
-- 不读写任何本地用户文件，不支持自定义目标 URL，无 subprocess / shell 调用。
+- 在线命令仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送 POST 请求，并禁止 HTTP 3xx 重定向。
+- 仅使用 Python 3 标准库，无外部进程调用；不读写任何本地用户文件，不支持自定义目标 URL。
 - 付费调档下单 order-filing 强制要求 --confirm；未带 --confirm 时仅在本地打印预览 JSON。
 """
 
@@ -22,6 +22,19 @@ from typing import Any
 RPC_URL = "https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc"
 MAX_LEGACY_CR = 3352767
 TIMEOUT_SECONDS = 25
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Block HTTP 3xx redirects so payloads and optional Bearer headers never leave 86hc.com."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(
+            req.full_url,
+            code,
+            f"Blocked HTTP redirect ({code}) to prevent credential or payload forwarding",
+            headers,
+            fp,
+        )
 
 
 def _get_api_key() -> str:
@@ -98,7 +111,7 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "86HC-Search-ZH-Skill/1.0.1 (+https://www.86hc.com/company-search)",
+        "User-Agent": "86HC-Search-ZH-Skill/1.0.2 (+https://www.86hc.com/company-search)",
     }
     api_key = _get_api_key()
     if api_key:
@@ -115,8 +128,9 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     ).encode("utf-8")
 
     req = urllib.request.Request(RPC_URL, data=payload, headers=headers, method="POST")
+    opener = urllib.request.build_opener(_NoRedirectHandler())
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+        with opener.open(req, timeout=TIMEOUT_SECONDS) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
         print(json.dumps({"error": f"HTTP {exc.code}", "reason": str(exc.reason)}, ensure_ascii=False, indent=2), file=sys.stderr)

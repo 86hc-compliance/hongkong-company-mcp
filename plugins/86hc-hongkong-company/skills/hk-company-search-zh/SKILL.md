@@ -1,13 +1,12 @@
 ---
 name: hk-company-search-zh
-description: 香港公司查册、商业登记核验与官方文件调阅下单工具（86HC）：包含本地离线 8 位 BRN/UBI 与旧制 7 位 CR No. 校验，直连 86hc.com 查询 394.3 万+ 香港法团、曾用名、注册办事处地址及真实 ICRIS 存档文件索引（免 Key 免费试用）；在获得用户明确确认并附加 --confirm 后，亦支持创建港币付费 ICRIS 影像纪录或商业信用报告调阅订单、发送接收邮箱并生成 Alipay/Stripe 支付链接。触发词：香港公司、香港公司查册、商业登记证核验、BRN 查询、ICRIS 查册、香港企业信用、跨境尽职调查。
-version: 1.0.1
+description: 香港公司查册、商业登记核验与官方文件调阅下单工具（86HC）：包含本地离线 8 位 BRN/UBI 与旧制 7 位 CR No. 校验，直连 86hc.com 查询 394.3 万+ 香港法团、曾用名、注册办事处地址及真实 ICRIS 存档文件索引（免 Key 免费试用）；在获得用户明确确认并附加 --confirm 后，亦支持创建港币付费 ICRIS 影像纪录或商业信用报告调阅订单、发送接收邮箱并生成 Alipay/Stripe 支付链接。触发词：香港公司查册、查香港公司、香港商业登记证核验、BRN 查询、ICRIS 存档调阅、香港企业信用查询。
+version: 1.0.2
 license: MIT
 homepage: https://www.86hc.com/company-search
 permissions:
   - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
-  - "file: none (does not read or write local user files)"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc; validate-id makes zero network calls"
+  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc (HTTP 3xx redirects blocked); validate-id makes zero network calls"
   - "execution: local Python 3 stdlib CLI (scripts/hk_search_cli.py); paid order creation (order-filing) requires explicit user confirmation and --confirm"
 ---
 
@@ -19,7 +18,7 @@ permissions:
 
 ## 1. 外发数据与隐私说明
 
-- **离线 vs. 在线区分**：`validate-id` 为 **100% 本地离线运算，零网络请求**；其余命令通过 HTTPS POST 发送至 **恒诚商务有限公司运营的固定端点 `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc`**，脚本不读写任何本地用户文件。
+- **离线 vs. 在线区分**：`validate-id` 为 **100% 本地离线运算，零网络请求**；其余命令通过 HTTPS POST 发送至 **恒诚商务有限公司运营的固定端点 `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc`**，脚本不读写任何本地用户文件。脚本已禁用 HTTP 3xx 重定向，确保请求载荷与可选 Bearer Token 绝不会离开该固定端点。
 - **传输字段清单**：
   - `search` / `details` / `filings` / `order-status`：仅传输公司名称或编号、表单筛选代码、订单号及可选环境变量 `HC86_API_KEY`。
   - `order-filing`（付费下单）：传输公司编号、文件代码或真实条形码、支付方式与可选接收邮箱（`--email`）。未附 `--confirm` 时仅在本地输出待传输字段预览，不会发起网络请求。**向外部接口发送邮箱或创建付费订单前，必须先向用户说明收款/接收方（`86hc.com`）、文件名称、港币金额并获得明确同意。**

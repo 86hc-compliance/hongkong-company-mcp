@@ -1,13 +1,13 @@
 ---
 name: hk-company-registration-zh
 description: 香港公司注册核名与设立费用测算助手（86HC）：包含本地离线 2026/27 年度法团成立表格（Form NNC1 电子 HK$ 1,545）与一年期商业登记证（BRC HK$ 2,350，合计官费 HK$ 3,895）明细试算及香港前 50 高密度商业大厦地址核查（零联网）；在线免费核名仅将拟用中英文公司名称通过 HTTPS 发送至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc（无付费下单或个人证件上传）。触发词：香港公司注册、注册香港公司、离岸公司设立、香港公司核名、NNC1、商业登记证费用、注册办事处地址。
-version: 1.0.1
+version: 1.0.2
 license: MIT
 homepage: https://www.86hc.com/company-incorporation
 permissions:
   - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
   - "file: read-only access to bundled data/hk-buildings-top50.json; no local user files read or written"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc for name-check only; fee-quote and building-check make zero network calls"
+  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc for name-check only (HTTP 3xx redirects blocked); fee-quote and building-check make zero network calls"
   - "execution: local Python 3 stdlib CLI (scripts/hk_registration_cli.py); no paid order or submission commands"
 ---
 
@@ -19,7 +19,7 @@ permissions:
 
 ## 1. 外发数据与隐私说明
 
-- **离线 vs. 在线区分**：`fee-quote` 与 `building-check` 为 **100% 本地离线运算，零网络请求**（仅读取本技能包自带的 `data/hk-buildings-top50.json`）；`name-check` 会通过 HTTPS POST 将拟用中英文公司名称发送至 **恒诚商务有限公司运营的固定端点 `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc`**，用于检索 394.3 万+ 法团数据库重名与受限字眼。
+- **离线 vs. 在线区分**：`fee-quote` 与 `building-check` 为 **100% 本地离线运算，零网络请求**（仅读取本技能包自带的 `data/hk-buildings-top50.json`）；`name-check` 会通过 HTTPS POST 将拟用中英文公司名称发送至 **恒诚商务有限公司运营的固定端点 `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc`**，用于检索 394.3 万+ 法团数据库重名与受限字眼。脚本已禁用 HTTP 3xx 重定向，确保请求载荷与可选 Bearer Token 绝不会离开该固定端点。
 - **不涉个人敏感数据**：本技能不含任何付费下单、银行申请或证件上传命令；若拟用名称包含未公开新品牌信息，请在调用 `name-check` 前先告知用户接收方为 `86hc.com` 并获得同意。
 - **隐私与条款**：[隐私政策](https://www.86hc.com/privacy-policy) · [服务条款](https://www.86hc.com/terms-of-service)。
 

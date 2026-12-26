@@ -3,8 +3,8 @@
 
 安全与隐私设计：
 - profits-tax、nar1-calc 与 forms 为 100% 本地离线运算（仅只读同包 data/hk-cr-statutory-forms.json），零联网。
-- 在线命令仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送 POST 请求。
-- 不读写任何本地用户文件，不支持自定义目标 URL，无 subprocess / shell 调用。
+- 在线命令仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送 POST 请求，并禁止 HTTP 3xx 重定向。
+- 仅使用 Python 3 标准库，无外部进程调用；不读写任何本地用户文件，不支持自定义目标 URL。
 - 创建付费周年申报订单 order 强制要求 --confirm；未带 --confirm 时仅在本地预览待传输字段。
 """
 
@@ -26,6 +26,19 @@ FORMS_PATH = Path(__file__).resolve().parent.parent / "data" / "hk-cr-statutory-
 BRC_1YR_TOTAL = 2350  # 2026/27: HK$ 2,200 registration fee + HK$ 150 PWIF levy
 BRC_LATE_PENALTY = 300
 TIMEOUT_SECONDS = 25
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Block HTTP 3xx redirects so payloads and optional Bearer headers never leave 86hc.com."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(
+            req.full_url,
+            code,
+            f"Blocked HTTP redirect ({code}) to prevent credential or payload forwarding",
+            headers,
+            fp,
+        )
 
 
 def calc_profits_tax(assessable_profit: float, connected_elected: bool = True) -> dict[str, Any]:
@@ -139,7 +152,7 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "86HC-Annual-Tax-ZH-Skill/1.0.1 (+https://www.86hc.com/company-annual-return)",
+        "User-Agent": "86HC-Annual-Tax-ZH-Skill/1.0.2 (+https://www.86hc.com/company-annual-return)",
     }
     api_key = (os.environ.get("HC86_API_KEY") or os.environ.get("HK_COMPANY_API_KEY") or "").strip()
     if api_key:
@@ -156,8 +169,9 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     ).encode("utf-8")
 
     req = urllib.request.Request(RPC_URL, data=payload, headers=headers, method="POST")
+    opener = urllib.request.build_opener(_NoRedirectHandler())
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+        with opener.open(req, timeout=TIMEOUT_SECONDS) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
         print(json.dumps({"error": f"HTTP {exc.code}", "reason": str(exc.reason)}, ensure_ascii=False, indent=2), file=sys.stderr)
