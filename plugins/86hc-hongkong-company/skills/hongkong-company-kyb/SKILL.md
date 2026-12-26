@@ -1,27 +1,43 @@
 ---
 name: hongkong-company-kyb
-description: Search 3.94M+ Hong Kong companies, verify 8-digit BRN/UBI (IRS Form W-8BEN-E Foreign TIN), inspect Form NAR1 Annual Return deadlines, check Cap. 622 incorporation names, pre-screen HSBC/OCBC corporate bank accounts, and retrieve official ICRIS filings via 86HC MCP (zero-key free tier).
-version: 1.4.1
+description: Search 3.94M+ Hong Kong companies, verify 8-digit BRN/UBI (IRS Form W-8BEN-E Foreign TIN), inspect Form NAR1 Annual Return deadlines, check Cap. 622 incorporation names, pre-screen HSBC/OCBC bank eligibility, and inspect official ICRIS filing indexes via 86HC MCP (zero-key free tier). Also supports, strictly after explicit user confirmation and --confirm, creating paid HKD ICRIS filing or Form NAR1 renewal orders, generating Alipay/Stripe payment or API credit top-up links, and submitting Stage 1 bank pre-screening applications transmitting applicant contact details to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc.
+version: 1.4.2
 license: MIT
 homepage: https://www.86hc.com/en/due-diligence
+permissions:
+  - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
+  - "file: none (does not read or write local user files)"
+  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc"
+  - "execution: local Python 3 stdlib CLI (scripts/hk_company_cli.py); paid orders, credit top-ups, and application submissions require explicit user confirmation and --confirm"
 ---
 
-# 86HC — Hong Kong Company KYB, Filing & Compliance Skill
+# 86HC — Hong Kong Company KYB, Filing, Orders & Compliance Skill
 
-Verify Hong Kong corporate counterparties, check proposed company names under the Companies Ordinance (Cap. 622), audit Annual Return (`Form NAR1`) deadlines, pre-screen corporate bank account eligibility at HSBC Hong Kong and OCBC Bank Hong Kong, and inspect authentic Companies Registry (`ICRIS`) filing indexes through the **86HC Model Context Protocol (MCP)** server or the bundled zero-dependency Node.js CLI.
+Verify Hong Kong corporate counterparties, check proposed company names under the Companies Ordinance (Cap. 622), inspect Annual Return (`Form NAR1`) deadlines, pre-screen corporate bank account eligibility at HSBC Hong Kong and OCBC Bank Hong Kong, inspect authentic Companies Registry (`ICRIS`) filing indexes, **and (with explicit user confirmation) place paid HKD retrieval/renewal orders, generate Alipay/Stripe payment or API credit top-up links, or submit Stage 1 bank pre-screening applications** through **86HC MCP** or the bundled Python 3 standard-library CLI.
 
 ---
 
-## 1. Connection Endpoints (Live)
+## 1. Data Transmission & Privacy Notice
+
+- **Recipient**: All online commands transmit HTTPS POST JSON-RPC 2.0 payloads exclusively to **HC BUSINESS LIMITED (`https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc`)**. The CLI reads or writes **no local user files** and does not accept arbitrary endpoint URLs.
+- **Exact transmitted fields**:
+  - Public lookups (`search`, `details`, `filings`, `name-check`, `annual-return`, `order-status`, `credits check_balance`): search query / company identifier / proposed name / order SN / optional `HC86_API_KEY`.
+  - Bank assessment (`bank-assess`): company identifier, target bank, and optional non-public profile fields (`industry`, `annual_turnover_usd`, `has_mainland_entity`). **Inform the user before sending non-public business or turnover details.**
+  - Transactional actions (`order-filing`, `order-annual-return`, `bank-apply`, `credits buy_100_credits`): company identifier, document/tier/bank selection, payment method, and applicant contact fields (`name`, `phone`, `email`). Omitting `--confirm` prints a local preview JSON without making any network call. **Always obtain explicit user authorization before adding `--confirm`.**
+- **Policies**: [Privacy Policy](https://www.86hc.com/privacy-policy) · [Terms of Service](https://www.86hc.com/terms-of-service). Never paste identity documents into chat; Stage 2 KYC uploads use encrypted web links.
+
+---
+
+## 2. Connection Endpoints (Live)
 
 | Mode | Endpoint / Pinned Command | Auth |
 | :--- | :--- | :--- |
-| **Streamable HTTP MCP (Recommended)** | `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc` *(shortcut: `https://www.86hc.com/mcp`)* | Zero-Key free tier supported (`Authorization: Bearer hkq_live_...` optional) |
+| **Streamable HTTP MCP (Recommended)** | `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc` *(shortcut: `https://www.86hc.com/mcp`)* | Zero-Key free tier (`Authorization: Bearer hkq_live_...` optional) |
 | **OAuth 2.1 One-Click MCP** | `https://www.86hc.com/mcp/oauth` | RFC 9728 / 8414 / 7591 DCR + PKCE `S256` (Claude, ChatGPT, Cursor, VS Code) |
-| **Bundled Zero-Dep CLI** | `node scripts/hk_company_cli.mjs <command>` | Zero-Key free tier (optional `HC86_API_KEY`) |
+| **Bundled Zero-Dep Python CLI** | `python3 scripts/hk_company_cli.py <command>` | Zero-Key free tier (optional `HC86_API_KEY`) |
 | **Local STDIO (NPX, pinned)** | `npx -y hongkong-company-mcp@1.4.0` | Optional `HC86_API_KEY` |
 | **Local STDIO (UVX / PyPI, pinned)** | `uvx hongkong-company-mcp==1.4.0` | Optional `HC86_API_KEY` |
-| **Docker Container (pinned)** | `docker run -i --rm 86hc/hongkong-company-mcp:1.4.0` | Optional `HC86_API_KEY` |
+| **Docker Container (pinned)** | `docker run -i 86hc/hongkong-company-mcp:1.4.0` | Optional `HC86_API_KEY` |
 | **OpenAPI 3.1.0 Spec** | `https://www.86hc.com/wp-json/hkquery/v1/mcp/openapi.json` | ChatGPT Actions / Dify / HTTP workflows |
 
 ### Daily Quota Tiers
@@ -31,35 +47,36 @@ Verify Hong Kong corporate counterparties, check proposed company names under th
 
 ---
 
-## 2. Quickstart (Bundled Zero-Dependency CLI)
-
-The bundled CLI (`scripts/hk_company_cli.mjs`) uses only built-in Node.js APIs (`fetch`), hardcodes the official `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc` endpoint, and enforces `--confirm` on all order/payment/submission actions.
+## 3. Quickstart (Python 3 Standard-Library CLI)
 
 ```bash
 # Search Hong Kong companies (Zero-Key free tier)
-node scripts/hk_company_cli.mjs search "HC BUSINESS LIMITED" --limit 5 --lang en
+python3 scripts/hk_company_cli.py search "HC BUSINESS LIMITED" --limit 5 --lang en
 
 # Batch retrieve 1-10 full statutory profiles
-node scripts/hk_company_cli.mjs details "66820292" "21318567" --lang en
+python3 scripts/hk_company_cli.py details "66820292" "21318567" --lang en
 
 # Retrieve authentic ICRIS filing barcodes (e.g. Form NAR1)
-node scripts/hk_company_cli.mjs filings "66820292" --form NAR1 --lang en
+python3 scripts/hk_company_cli.py filings "66820292" --form NAR1 --lang en
 
 # Check proposed company name under Cap. 622 (100% free)
-node scripts/hk_company_cli.mjs name-check --en "APEX CLOUD TECH LIMITED" --lang en
+python3 scripts/hk_company_cli.py name-check --en "APEX CLOUD TECH LIMITED" --lang en
 
 # Inspect Form NAR1 42-day statutory deadline & BRC renewal fees (100% free)
-node scripts/hk_company_cli.mjs annual-return "66820292" --lang en
+python3 scripts/hk_company_cli.py annual-return "66820292" --lang en
 
-# Assess HSBC HK & OCBC HK corporate bank account eligibility (100% free)
-node scripts/hk_company_cli.mjs bank-assess "66820292" --bank both --industry EXPORT_TRADE --turnover 1M_TO_3M --lang en
+# Assess HSBC HK & OCBC HK corporate bank account eligibility (100% free; notify user if sending turnover/industry)
+python3 scripts/hk_company_cli.py bank-assess "66820292" --bank both --industry EXPORT_TRADE --turnover 1M_TO_3M --lang en
+
+# Preview a paid filing order safely without sending anything (omit --confirm)
+python3 scripts/hk_company_cli.py order-filing "66820292" --doc NAR1
 ```
 
 Set `--lang en` for Hong Kong Oxford English, `--lang tc` for Hong Kong Traditional Chinese, or `--lang sc` for Simplified Chinese.
 
 ---
 
-## 3. All 12 Verified MCP Tools
+## 4. All 12 Verified MCP Tools
 
 ### A. KYB & Counterparty Due Diligence (Read-Only)
 1. **`search_companies`** (`search`) — Search 3.94M+ live and dissolved Hong Kong entities by English name, Chinese name, 8-digit BRN/UBI, or legacy 7-digit CR No. (`F`+7 digits for Registered Non-Hong Kong Companies).
@@ -71,17 +88,17 @@ Set `--lang en` for Hong Kong Oxford English, `--lang tc` for Hong Kong Traditio
 5. **`inspect_annual_return_compliance`** (`annual-return`) — Compute anniversary date, 42-day `Form NAR1` statutory deadline, Companies Registry tiered higher registration fees (`HK$ 105–3,480`), Inland Revenue Department `BRC` renewal fee, and live synced `NAR1` status.
 6. **`assess_bank_account_eligibility`** (`bank-assess`) — Evaluate KYC documentary readiness and official bank tariff tiers for corporate bank account opening at **HSBC Hong Kong** and **OCBC Bank Hong Kong**.
 
-### C. Official Retrieval, Filing Orders & Status Polling
-7. **`create_filing_order`** (`order-filing --confirm`) — Create a retrieval order for authentic ICRIS statutory filings or due diligence reports. **Always require explicit user confirmation before initiating payment.**
+### C. Paid Orders, Applications, Top-Ups & Status Polling (Human-in-the-Loop Gated)
+7. **`create_filing_order`** (`order-filing --confirm`) — Create a paid HKD retrieval order for authentic ICRIS statutory filings or due diligence reports, returning Alipay / AlipayHK / Stripe Checkout payment URLs.
 8. **`check_filing_order_status`** (`order-status`) — Poll filing order progress (`pending`, `processing`, `completed`) and retrieve signed download URLs.
-9. **`create_annual_return_order`** (`order-annual-return --confirm`) — Create an Annual Return (`Form NAR1`) and `BRC` renewal order with encrypted KYC link. **Require explicit user confirmation of contact details and tier.**
-10. **`submit_bank_account_application`** (`bank-apply --confirm`) — Submit a free bank account pre-screening application. **Require explicit user confirmation of applicant contact details.**
+9. **`create_annual_return_order`** (`order-annual-return --confirm`) — Create a paid HKD Annual Return (`Form NAR1`) and `BRC` renewal order transmitting contact details and returning payment links plus encrypted KYC upload link.
+10. **`submit_bank_account_application`** (`bank-apply --confirm`) — Submit a free Stage 1 bank account pre-screening application transmitting applicant contact details.
 11. **`check_bank_application_status`** (`bank-status`) — Check progress and advisor feedback for an existing bank pre-screening application.
-12. **`manage_account_credits`** (`credits`) — Inspect API credit balance (`check_balance`) or generate a top-up payment link (`buy_100_credits --confirm`; **require user confirmation for top-up**).
+12. **`manage_account_credits`** (`credits`) — Inspect API credit balance (`check_balance`) or generate a `HK$ 100 = 100` credits top-up payment link (`buy_100_credits --confirm`).
 
 ---
 
-## 4. Mandatory Statutory & Anti-Hallucination Rules
+## 5. Mandatory Statutory & Anti-Hallucination Rules
 
 1. **8-Digit BRN/UBI vs Legacy 7-Digit CR No.**:
    - Under Hong Kong's **Unique Business Identifier (UBI)** regime effective **27 December 2023**, legacy 7-digit Companies Registry Numbers stopped at **`3352767`**.
@@ -91,19 +108,17 @@ Set `--lang en` for Hong Kong Oxford English, `--lang tc` for Hong Kong Traditio
    - **Never** invent raw numeric 7-digit URLs (e.g., `/<7-digit-CR>` or `/company/<7-digit-CR>.html`); those return HTTP `404`.
 3. **Authentic ICRIS Barcode Requirement**:
    - Never fabricate or infer missing `NAR1`, `NNC1`, `ND2A`, or `NDR1` filings from the incorporation date. Only present records returned by `get_company_filings` with verified ICRIS barcodes.
-4. **Human-in-the-Loop Confirmation**:
-   - Read-only queries and free assessments may run autonomously. Always ask for explicit user confirmation before invoking `create_filing_order`, `create_annual_return_order`, `submit_bank_account_application`, or `manage_account_credits` (`buy_100_credits`).
-5. **No Compliance Evasion Advice**:
+4. **No Compliance Evasion Advice**:
    - Provide objective statutory procedures and documentary checklists only. Never advise users on evading bank KYC/CDD/AML reviews or fabricating business substance.
 
 ---
 
-## 5. Additional References
+## 6. Additional References
 
 - Complete parameter matrix and JSON-RPC examples: [`references/tools-reference.md`](./references/tools-reference.md)
 - Cross-border US / UK / EU KYB document guide: [`references/kyb-document-matrix.md`](./references/kyb-document-matrix.md)
 
-## 6. Official Links & Operator Disclosure
+## 7. Official Links & Operator Disclosure
 
 - **English Portals**: [86HC Home](https://www.86hc.com/en/) · [Company Search](https://www.86hc.com/en/company-search) · [Due Diligence Hub](https://www.86hc.com/en/due-diligence) · [W-8BEN-E TIN Validator](https://www.86hc.com/en/w8bene-hk-tin-validator) · [Company Incorporation](https://www.86hc.com/en/company-incorporation) · [Annual Return](https://www.86hc.com/en/company-annual-return) · [Corporate Bank Account Opening](https://www.86hc.com/en/open-bank-account)
 - **Open-Source MCP Repo**: [https://github.com/86hc-compliance/hongkong-company-mcp](https://github.com/86hc-compliance/hongkong-company-mcp)
