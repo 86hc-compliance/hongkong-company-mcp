@@ -5,7 +5,7 @@
 - swift-lookup 与 swift-list 为 100% 本地离线查询（仅只读同包 data/hk-bank-clearing-swift-codes.json），零联网。
 - 在线命令仅向固定 HTTPS 端点 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc 发送 POST 请求，并禁止 HTTP 3xx 重定向。
 - 仅使用 Python 3 标准库，无外部进程调用；不读写任何本地用户文件，不支持自定义目标 URL。
-- 在线预评估 assess 强制要求 --confirm-send；提交第一阶段银行预审申请 apply 强制要求 --confirm；未带确认参数时仅在本地预览待传输字段。
+- 在线预评估 assess 与申请进度查询 status 均强制要求 --confirm-send；提交第一阶段银行预审申请 apply 强制要求 --confirm；未带确认参数时仅在本地预览待传输字段。
 """
 
 from __future__ import annotations
@@ -68,7 +68,7 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "86HC-Bank-ZH-Skill/1.0.2 (+https://www.86hc.com/open-bank-account)",
+        "User-Agent": "86HC-Bank-ZH-Skill/1.0.3 (+https://www.86hc.com/open-bank-account)",
     }
     api_key = (os.environ.get("HC86_API_KEY") or os.environ.get("HK_COMPANY_API_KEY") or "").strip()
     if api_key:
@@ -141,11 +141,12 @@ def main() -> int:
     p_apply.add_argument("--confirm", action="store_true")
     p_apply.add_argument("--lang", choices=["sc", "tc", "en"], default="sc")
 
-    p_status = sub.add_parser("status", help="查询已提交开户预审申请进度。")
+    p_status = sub.add_parser("status", help="查询已提交开户预审申请进度（须 --confirm-send）。")
     p_status.add_argument("order_id")
     p_status.add_argument("--phone", default="")
     p_status.add_argument("--email", default="")
     p_status.add_argument("--token", default="")
+    p_status.add_argument("--confirm-send", dest="confirm_send", action="store_true", help="确认将上述申请单号及可选联系信息/令牌发送至 86hc.com 查询进度。")
     p_status.add_argument("--lang", choices=["sc", "tc", "en"], default="sc")
 
     args = parser.parse_args()
@@ -207,6 +208,16 @@ def main() -> int:
             payload["contact_email"] = args.email
         if args.token:
             payload["token"] = args.token
+        if not args.confirm_send:
+            print(json.dumps({
+                "confirmed": False,
+                "action": "status",
+                "recipient_endpoint": RPC_URL,
+                "mcp_tool": "check_bank_application_status",
+                "fields_to_transmit": payload,
+                "message": "隐私提示：status 将向第三方平台 86hc.com（恒诚商务有限公司）传输上述申请单号及可选电话/电邮/查询令牌以检索审理进度。请先告知用户并获授权，再附加 --confirm-send 执行。",
+            }, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
         return _call_mcp("check_bank_application_status", payload)
     return 1
 
