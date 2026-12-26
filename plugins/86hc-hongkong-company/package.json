@@ -1,0 +1,8 @@
+{
+  "name": "86hc-hongkong-company",
+  "version": "1.4.0",
+  "description": "Hong Kong company search (3.94M+ entities), 8-digit BRN/UBI KYB, Cap. 622 incorporation name check, Form NAR1 Annual Return, and HSBC/OCBC bank pre-screening via 86HC hosted MCP.",
+  "license": "MIT",
+  "author": "HC BUSINESS LIMITED (86HC)",
+  "homepage": "https://www.86hc.com/"
+}

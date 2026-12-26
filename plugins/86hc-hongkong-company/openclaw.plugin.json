@@ -1,0 +1,26 @@
+{
+  "id": "86hc-hongkong-company",
+  "name": "86HC Hong Kong Company & KYB",
+  "version": "1.4.0",
+  "homepage": "https://www.86hc.com/",
+  "privacyPolicyUrl": "https://www.86hc.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.86hc.com/terms-of-service",
+  "description": "Hong Kong company search (3.94M+ entities), 8-digit BRN/UBI KYB, Cap. 622 incorporation name check, Form NAR1 Annual Return, and HSBC/OCBC bank pre-screening via 86HC hosted MCP.",
+  "icon": "https://www.86hc.com/wp-content/themes/HKQuery/images/86hc-logo-icon-1024.png",
+  "categories": [
+    "finance-payments"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "mcpServers": {
+    "hongkong-company": {
+      "url": "https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc",
+      "description": "86HC Hosted MCP Server (Zero-Key free tier supported; optional OAuth 2.1 at https://www.86hc.com/mcp/oauth).",
+      "auth": "none",
+      "transport": "streamable-http"
+    }
+  }
+}
