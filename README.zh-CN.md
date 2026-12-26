@@ -1,4 +1,4 @@
-[English](./README.md) | **简体中文**
+[English](./README.md) | [繁體中文](./README.zh-HK.md) | **简体中文**
 
 # 香港公司查册与法定合规 MCP Server（`com.86hc/hongkong-company`）
 
