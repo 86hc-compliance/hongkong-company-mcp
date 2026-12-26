@@ -1,7 +1,7 @@
 ---
 name: hongkong-company-kyb
 description: Search 3.94M+ Hong Kong companies, verify 8-digit BRN/UBI (IRS Form W-8BEN-E Foreign TIN), inspect Form NAR1 Annual Return deadlines, check Cap. 622 incorporation names, pre-screen HSBC/OCBC bank eligibility, and inspect official ICRIS filing indexes via 86HC MCP (zero-key free tier). Also supports, strictly after explicit user confirmation and --confirm, creating paid HKD ICRIS filing or Form NAR1 renewal orders, generating Alipay/Stripe payment or API credit top-up links, and submitting Stage 1 bank pre-screening applications transmitting applicant contact details to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc.
-version: 1.4.3
+version: 1.4.4
 license: MIT
 homepage: https://www.86hc.com/en/due-diligence
 permissions:

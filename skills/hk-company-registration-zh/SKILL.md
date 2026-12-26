@@ -1,7 +1,7 @@
 ---
 name: hk-company-registration-zh
 description: 香港公司注册核名与设立费用测算助手（86HC）：包含本地离线 2026/27 年度法团成立表格（Form NNC1 电子 HK$ 1,545）与一年期商业登记证（BRC HK$ 2,350，合计官费 HK$ 3,895）明细试算及香港前 50 高密度商业大厦地址核查（零联网）；在线免费核名仅将拟用中英文公司名称通过 HTTPS 发送至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc（无付费下单或个人证件上传）。触发词：香港公司注册、注册香港公司、离岸公司设立、香港公司核名、NNC1、商业登记证费用、注册办事处地址。
-version: 1.0.2
+version: 1.0.3
 license: MIT
 homepage: https://www.86hc.com/company-incorporation
 permissions:

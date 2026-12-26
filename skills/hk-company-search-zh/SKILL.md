@@ -1,7 +1,7 @@
 ---
 name: hk-company-search-zh
 description: 香港公司查册、商业登记核验与官方文件调阅下单工具（86HC）：包含本地离线 8 位 BRN/UBI 与旧制 7 位 CR No. 校验，直连 86hc.com 查询 394.3 万+ 香港法团、曾用名、注册办事处地址及真实 ICRIS 存档文件索引（免 Key 免费试用）；在获得用户明确确认并附加 --confirm 后，亦支持创建港币付费 ICRIS 影像纪录或商业信用报告调阅订单、发送接收邮箱并生成 Alipay/Stripe 支付链接。触发词：香港公司查册、查香港公司、香港商业登记证核验、BRN 查询、ICRIS 存档调阅、香港企业信用查询。
-version: 1.0.2
+version: 1.0.3
 license: MIT
 homepage: https://www.86hc.com/company-search
 permissions:

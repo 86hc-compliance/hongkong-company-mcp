@@ -152,6 +152,24 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 
 ---
 
+## Install as Agent Skills (ClawHub & skills.sh)
+
+Use the 5 packaged Hong Kong company & KYB Agent Skills directly in OpenClaw, Claude Code, Cursor, or any `SKILL.md`-compatible agent runtime (zero API key required to try):
+
+```bash
+# Install all 5 skills via skills.sh (GitHub source)
+npx skills add 86hc-compliance/hongkong-company-mcp
+
+# Install via ClawHub (English flagship skill or Bundle Plugin)
+clawhub install hongkong-company-kyb
+clawhub install 86hc-hongkong-company
+```
+
+- **ClawHub Profile (`@86hc`)**: [https://clawhub.ai/86hc](https://clawhub.ai/86hc) · **Bundle Plugin**: [86hc-hongkong-company](https://clawhub.ai/86hc/plugins/86hc-hongkong-company)
+- **Skills**: [`hongkong-company-kyb`](https://clawhub.ai/86hc/skills/hongkong-company-kyb) · [`hk-company-search-zh`](https://clawhub.ai/86hc/skills/hk-company-search-zh) · [`hk-company-registration-zh`](https://clawhub.ai/86hc/skills/hk-company-registration-zh) · [`hk-bank-account-opening-zh`](https://clawhub.ai/86hc/skills/hk-bank-account-opening-zh) · [`hk-annual-return-tax-zh`](https://clawhub.ai/86hc/skills/hk-annual-return-tax-zh)
+
+---
+
 ## Official MCP Registry & Package Channels
 - **Registry Name**: `com.86hc/hongkong-company`
 - **Catalog Status**: `active` (Official Registry Verified)
