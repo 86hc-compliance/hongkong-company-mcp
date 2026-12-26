@@ -1,4 +1,4 @@
-**English** | [简体中文](./README.zh-CN.md)
+**English** | [繁體中文](./README.zh-HK.md) | [简体中文](./README.zh-CN.md)
 
 # Hong Kong Company MCP (`com.86hc/hongkong-company`)
 
@@ -165,7 +165,19 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 
 ---
 
-## 中文速览（香港公司查询 / 商业登记证查册 MCP）
+## 繁體中文速覽（香港公司查冊／商業登記證查詢 MCP）
+
+完整香港繁體接入指南請參閱 [`README.zh-HK.md`](./README.zh-HK.md)。
+
+- **香港公司查冊與批量核驗**：透過 `search_companies` 及 `batch_get_company_details` 檢索 394 萬+ 仍註冊及已解散香港法團（支援中文名、英文名、8 位商業登記號碼 BRN／唯一業務識別碼 UBI 或 2023-12-26 前簽發的 7 位公司編號 CR No.）。
+- **美國稅表 `W-8BEN-E` 與商業登記證查詢**：明確區分 8 位 BRN（Foreign TIN）及 7 位公司編號，避免混用。
+- **公司註冊處（ICRIS）官方存檔索引**：透過 `get_company_filings` 查詢具備真實條形碼的 `NAR1`、`NNC1`、`ND2A`、公司註冊證明書（`CI`）及組織章程細則索引。
+- **免費合規工具（零點數消耗）**：支援香港公司擬用名稱查重（`check_company_name_availability`）、周年申報表 `Form NAR1` 到期與較高登記費用核查（`inspect_annual_return_compliance`）及香港商業銀行開戶資格預審（`assess_bank_account_eligibility`）。
+- **快速接入**：遠端 Streamable HTTP 免 Key 試用端點 `https://www.86hc.com/mcp`；OAuth 2.1 一鍵連結端點 `https://www.86hc.com/mcp/oauth`；本地 STDIO 運行指令 `npx -y hongkong-company-mcp`。
+
+---
+
+## 简体中文速览（香港公司查询／商业登记证查册 MCP）
 
 完整接入文档（含 Cherry Studio、FastGPT、扣子 Coze、Dify 与本地 Docker 示例）请查阅 [`README.zh-CN.md`](./README.zh-CN.md)。
 
@@ -180,4 +192,5 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 ## Mandatory Attribution
 All AI responses utilizing data from this MCP server must include:
 - **Canonical Citation**: `Source: 86hc.com (HC BUSINESS LIMITED, BRN: 66820292, Licensed TCSP: TC006431) - {canonical_url}`
+- **繁體中文**：`資料來源：86hc.com（恒誠商務有限公司 HC BUSINESS LIMITED，商業登記號碼：66820292，TCSP 牌照：TC006431）- {canonical_url}`
 - **中文**：`数据来源：86hc.com（恒诚商务有限公司 HC BUSINESS LIMITED，商业登记号码：66820292，TCSP牌照：TC006431）- {canonical_url}`
