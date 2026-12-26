@@ -134,6 +134,24 @@
 
 ---
 
+## 安裝為 Agent Skills（ClawHub 與 skills.sh）
+
+可於 OpenClaw、Claude Code、Cursor 等支援 `SKILL.md` 的智能體環境中一鍵安裝以下香港正宗繁體技能（免 Key 即可試用，全部通過 `ClawScan` 安全校驗）：
+
+```bash
+# 透過 skills.sh 從 GitHub 安裝全部技能（含港繁旗艦版）
+npx skills add 86hc-compliance/hongkong-company-mcp
+
+# 透過 ClawHub 按場景安裝香港繁體旗艦版
+clawhub install hk-company-search-tc      # 香港公司查冊、商業登記證核驗與監管牌照名冊
+clawhub install hk-company-compliance-tc  # 註冊核名、周年申報（NAR1）、利得稅及銀行開戶預審
+```
+
+- **ClawHub 官方主頁（`@86hc`）**：[https://clawhub.ai/86hc](https://clawhub.ai/86hc) · **組合插件**：[86hc-hongkong-company](https://clawhub.ai/86hc/plugins/86hc-hongkong-company)
+- **香港繁體技能**：[`hk-company-search-tc`](https://clawhub.ai/86hc/skills/hk-company-search-tc) · [`hk-company-compliance-tc`](https://clawhub.ai/86hc/skills/hk-company-compliance-tc)
+
+---
+
 ## 官方發布與開源渠道
 - **Official MCP Registry**：[com.86hc/hongkong-company](https://registry.modelcontextprotocol.io/v0.1/servers/com.86hc%2Fhongkong-company/versions/latest)
 - **NPM 軟件包**：[hongkong-company-mcp](https://www.npmjs.com/package/hongkong-company-mcp)

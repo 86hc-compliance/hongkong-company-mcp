@@ -166,7 +166,7 @@ clawhub install 86hc-hongkong-company
 ```
 
 - **ClawHub Profile (`@86hc`)**: [https://clawhub.ai/86hc](https://clawhub.ai/86hc) · **Bundle Plugin**: [86hc-hongkong-company](https://clawhub.ai/86hc/plugins/86hc-hongkong-company)
-- **Skills**: [`hongkong-company-kyb`](https://clawhub.ai/86hc/skills/hongkong-company-kyb) · [`hk-company-search-zh`](https://clawhub.ai/86hc/skills/hk-company-search-zh) · [`hk-company-registration-zh`](https://clawhub.ai/86hc/skills/hk-company-registration-zh) · [`hk-bank-account-opening-zh`](https://clawhub.ai/86hc/skills/hk-bank-account-opening-zh) · [`hk-annual-return-tax-zh`](https://clawhub.ai/86hc/skills/hk-annual-return-tax-zh)
+- **Skills**: [`hongkong-company-kyb`](https://clawhub.ai/86hc/skills/hongkong-company-kyb) · [`hk-company-search-zh`](https://clawhub.ai/86hc/skills/hk-company-search-zh) · [`hk-company-registration-zh`](https://clawhub.ai/86hc/skills/hk-company-registration-zh) · [`hk-bank-account-opening-zh`](https://clawhub.ai/86hc/skills/hk-bank-account-opening-zh) · [`hk-annual-return-tax-zh`](https://clawhub.ai/86hc/skills/hk-annual-return-tax-zh) · [`hk-company-search-tc`](https://clawhub.ai/86hc/skills/hk-company-search-tc) · [`hk-company-compliance-tc`](https://clawhub.ai/86hc/skills/hk-company-compliance-tc)
 
 ---
 
