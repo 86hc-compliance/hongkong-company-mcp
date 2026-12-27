@@ -1,7 +1,7 @@
 ---
 name: hk-company-compliance-tc
-description: "香港公司註冊核名、周年申報表（Form NAR1）年審、香港報稅利得稅兩級制計算及香港銀行開戶預審工具（86HC 恒誠）：內置本地離線 2026/27 年度法團成立表格（NNC1 電子 HK$ 1,545）與商業登記證（BRC HK$ 2,350）官費拆解、NAR1 42 天逾期較高登記費用階梯（HK$ 105–3,480）、兩級制利得稅（8.25% / 16.5%）、第 622 章指明表格字典及 12 間香港銀行編號與 SWIFT BIC 查詢（零聯網）；免費網上核名（name-check）及年審存檔核查（inspect-ar）；經用戶知情授權並附加 --confirm-send 後支援滙豐香港（HSBC HK）／華僑銀行（香港）（OCBC HK）開戶預評估（bank-assess）及進度查詢（bank-status，含申請單號及可選手提電話／電郵／令牌）；獲明確確認並附加 --confirm 後支援建立港幣付費周年申報表及 BRC 續期訂單（order-ar）與遞交第一階段銀行開戶預審申請（bank-apply），傳送聯絡資料至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc。觸發詞：香港公司註冊、香港銀行開戶、周年申報表、香港公司年審、香港報稅、香港利得稅、商業登記證續期、滙豐開戶。"
-version: 1.0.0
+description: "香港公司註冊核名、成立香港有限公司、香港公司秘書、離岸公司、周年申報表（Form NAR1）香港公司年審、香港報稅利得稅及香港銀行開戶（滙豐開戶 / 華僑銀行開戶）預審工具（恒誠 86HC）：內置本地離線 2026/27 年度法團成立表格（NNC1 電子 HK$ 1,545）與商業登記證（BRC HK$ 2,350）官費拆解、NAR1 42 天逾期較高登記費用階梯（HK$ 105–3,480）、兩級制利得稅（8.25% / 16.5%）、第 622 章指明表格字典及 12 間香港銀行編號與 SWIFT BIC 查詢（零聯網）；免費網上核名（name-check）及年審存檔核查（inspect-ar）；經用戶知情授權並附加 --confirm-send 後支援滙豐香港（HSBC HK）／華僑銀行（香港）（OCBC HK）開戶預評估（bank-assess）及進度查詢（bank-status，含申請單號及可選手提電話／電郵／令牌）；獲明確確認並附加 --confirm 後支援建立港幣付費周年申報表及 BRC 續期訂單（order-ar）與遞交第一階段銀行開戶預審申請（bank-apply），傳送聯絡資料至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc。觸發詞：香港公司註冊、成立香港有限公司、香港公司秘書、離岸公司、香港銀行開戶、滙豐開戶、周年申報表、香港公司年審、香港報稅、香港利得稅。"
+version: 1.0.1
 license: MIT
 homepage: https://www.86hc.com/tc/hong-kong-company
 permissions:

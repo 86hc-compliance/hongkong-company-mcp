@@ -1,7 +1,7 @@
 ---
 name: hk-company-search-tc
-description: "香港公司查冊、商業登記證核驗、法定監管牌照名冊及官方存檔文件調閱工具（86HC 恒誠）：內置本地離線 8 位 BRN / UBI 與舊制 7 位 CR No. 校驗，以及 12 類核心香港法定監管機構公眾紀錄冊目錄查詢（TCSP、SFC、HKMA、MSO、IA 等，零聯網）；網上免 Key 實時檢索 394.3 萬+ 間香港法團、曾用名、註冊辦事處地址及真實 ICRIS 存檔索引；在獲用戶明確確認並附加 --confirm 後，亦支援建立港幣付費 ICRIS 文件影像紀錄或商業信用報告調閱訂單、傳送接收電郵並產生 AlipayHK / Alipay / Stripe 付款連結至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc。觸發詞：香港公司查冊、商業登記證、香港公司、監管牌照、ICRIS 查冊、BRN 查詢、香港企業信用查冊。"
-version: 1.0.0
+description: "香港公司查冊、香港公司註冊處（ICRIS）存檔索引、商業登記證核驗及法定監管牌照名冊工具（恒誠 86HC）：內置本地離線 8 位 BRN / UBI 與舊制 7 位 CR No. 校驗，以及 12 類核心香港法定監管機構公眾紀錄冊目錄查詢（TCSP、SFC、HKMA、MSO、IA 等，零聯網）；網上免 Key 實時檢索 394.3 萬+ 間香港法團、曾用名、註冊辦事處地址及真實 ICRIS 存檔索引；在獲用戶明確確認並附加 --confirm 後，亦支援建立港幣付費 ICRIS 文件影像紀錄或商業信用報告調閱訂單、傳送接收電郵並產生 AlipayHK / Alipay / Stripe 付款連結至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc。觸發詞：香港公司查冊、公司註冊處、商業登記證、香港商業登記、香港公司、監管牌照、TCSP、ICRIS 查冊、BRN 查詢。"
+version: 1.0.1
 license: MIT
 homepage: https://www.86hc.com/tc/company-search
 permissions:
