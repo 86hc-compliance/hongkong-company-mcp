@@ -110,6 +110,23 @@ class TestLangChain86HC(unittest.TestCase):
         with self.assertRaises(MCPClientError):
             client.call_tool("search_companies", {"query": "x"})
 
+    def test_bank_eligibility_passes_lang_and_defaults_to_auto(self) -> None:
+        recorded: list[dict[str, Any]] = []
+
+        def fake_transport(endpoint: str, headers: dict[str, str], payload: dict[str, Any], timeout: float) -> dict[str, Any]:
+            recorded.append(payload)
+            return {"jsonrpc": "2.0", "id": 1, "result": {"content": [{"type": "text", "text": "OK"}]}}
+
+        client = HKCompanyMCPClient(transport=fake_transport)
+        tools = {t.name: t for t in HKCompanyToolkit(client=client).get_tools()}
+
+        tools["hk_bank_account_eligibility"].invoke({"identifier": "66820292", "bank_target": "hsbc", "lang": "tc"})
+        self.assertEqual(recorded[0]["params"]["name"], "assess_bank_account_eligibility")
+        self.assertEqual(recorded[0]["params"]["arguments"]["lang"], "tc")
+
+        tools["hk_bank_account_eligibility"].invoke({"identifier": "66820292", "bank_target": "ocbc"})
+        self.assertEqual(recorded[1]["params"]["arguments"]["lang"], "auto")
+
 
 if __name__ == "__main__":
     unittest.main()

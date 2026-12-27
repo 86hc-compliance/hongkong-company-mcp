@@ -73,6 +73,10 @@ class BankEligibilityInput(BaseModel):
         default=None,
         description="Estimated turnover tier: UNDER_1M, 1M_TO_3M, 3M_TO_5M, 5M_TO_10M, OVER_10M.",
     )
+    lang: Literal["auto", "en", "tc", "sc"] = Field(
+        default="auto",
+        description="Response language: auto, en, tc (Traditional Chinese), or sc (Simplified Chinese).",
+    )
 
 
 class _Base86HCTool(BaseTool):
@@ -169,6 +173,7 @@ class HKBankEligibilityTool(_Base86HCTool):
         industry: str | None = None,
         has_mainland_entity: bool | None = None,
         annual_turnover_usd: str | None = None,
+        lang: str = "auto",
     ) -> str:
         return self._call_mcp(
             identifier=identifier,
@@ -176,4 +181,5 @@ class HKBankEligibilityTool(_Base86HCTool):
             industry=industry,
             has_mainland_entity=has_mainland_entity,
             annual_turnover_usd=annual_turnover_usd,
+            lang=lang,
         )

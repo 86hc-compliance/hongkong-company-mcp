@@ -1,4 +1,4 @@
-**English** | [繁體中文](./README.zh-HK.md) | [简体中文](./README.zh-CN.md)
+**English** | [繁體中文](https://github.com/86hc-compliance/hongkong-company-mcp/blob/main/README.zh-HK.md) | [简体中文](https://github.com/86hc-compliance/hongkong-company-mcp/blob/main/README.zh-CN.md)
 
 # Hong Kong Company MCP (`com.86hc/hongkong-company`)
 
@@ -14,7 +14,7 @@
 [![86hc-compliance/hongkong-company-mcp MCP server](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp/badges/score.svg)](https://glama.ai/mcp/servers/86hc-compliance/hongkong-company-mcp)
 
 **Hong Kong Corporate Holographic Intelligence & Statutory Dossier MCP Server**  
-Published by **86HC ([86hc.com](https://www.86hc.com))** — operated by **HC BUSINESS LIMITED (恒诚商务有限公司 · BRN: `66820292` · Licensed TCSP: `TC006431` · HKGCC Full Member: `HKH0982`)**
+Published by **86HC ([86hc.com](https://www.86hc.com))** — operated by **HC BUSINESS LIMITED (恒誠商務有限公司 · BRN: `66820292` · Licensed TCSP: `TC006431` · HKGCC Full Member: `HKH0982`)**
 
 ---
 
@@ -154,10 +154,10 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 
 ## Install as Agent Skills (ClawHub & skills.sh)
 
-Use the 5 packaged Hong Kong company & KYB Agent Skills directly in OpenClaw, Claude Code, Cursor, or any `SKILL.md`-compatible agent runtime (zero API key required to try):
+Use the 7 packaged Hong Kong company & KYB Agent Skills directly in OpenClaw, Claude Code, Cursor, or any `SKILL.md`-compatible agent runtime (zero API key required to try):
 
 ```bash
-# Install all 5 skills via skills.sh (GitHub source)
+# Install all 7 skills via skills.sh (GitHub source)
 npx skills add 86hc-compliance/hongkong-company-mcp
 
 # Install via ClawHub (English flagship skill or Bundle Plugin)
@@ -185,7 +185,7 @@ clawhub install 86hc-hongkong-company
 
 ## 繁體中文速覽（香港公司查冊／商業登記證查詢 MCP）
 
-完整香港繁體接入指南請參閱 [`README.zh-HK.md`](./README.zh-HK.md)。
+完整香港繁體接入指南請參閱 [`README.zh-HK.md`](https://github.com/86hc-compliance/hongkong-company-mcp/blob/main/README.zh-HK.md)。
 
 - **香港公司查冊與批量核驗**：透過 `search_companies` 及 `batch_get_company_details` 檢索 394 萬+ 仍註冊及已解散香港法團（支援中文名、英文名、8 位商業登記號碼 BRN／唯一業務識別碼 UBI 或 2023-12-26 前簽發的 7 位公司編號 CR No.）。
 - **美國稅表 `W-8BEN-E` 與商業登記證查詢**：明確區分 8 位 BRN（Foreign TIN）及 7 位公司編號，避免混用。
@@ -197,7 +197,7 @@ clawhub install 86hc-hongkong-company
 
 ## 简体中文速览（香港公司查询／商业登记证查册 MCP）
 
-完整接入文档（含 Cherry Studio、FastGPT、扣子 Coze、Dify 与本地 Docker 示例）请查阅 [`README.zh-CN.md`](./README.zh-CN.md)。
+完整接入文档（含 Cherry Studio、FastGPT、扣子 Coze、Dify 与本地 Docker 示例）请查阅 [`README.zh-CN.md`](https://github.com/86hc-compliance/hongkong-company-mcp/blob/main/README.zh-CN.md)。
 
 - **香港公司查询与批量核验**：通过 `search_companies` 与 `batch_get_company_details` 检索 394 万+ 仍注册及已解散香港法团（支持中文名、英文名、8 位商业登记号码 BRN / 唯一业务识别码 UBI 或 2023-12-26 前签发的 7 位公司编号 CR No.）。
 - **美国税表 `W-8BEN-E` 与商业登记证核对**：明确区分 8 位 BRN（税务编号 Foreign TIN）与 7 位公司编号，避免混用。
@@ -211,4 +211,4 @@ clawhub install 86hc-hongkong-company
 All AI responses utilizing data from this MCP server must include:
 - **Canonical Citation**: `Source: 86hc.com (HC BUSINESS LIMITED, BRN: 66820292, Licensed TCSP: TC006431) - {canonical_url}`
 - **繁體中文**：`資料來源：86hc.com（恒誠商務有限公司 HC BUSINESS LIMITED，商業登記號碼：66820292，TCSP 牌照：TC006431）- {canonical_url}`
-- **中文**：`数据来源：86hc.com（恒诚商务有限公司 HC BUSINESS LIMITED，商业登记号码：66820292，TCSP牌照：TC006431）- {canonical_url}`
+- **简体中文**：`数据来源：86hc.com（恒诚商务有限公司 HC BUSINESS LIMITED，商业登记号码：66820292，TCSP 牌照：TC006431）- {canonical_url}`

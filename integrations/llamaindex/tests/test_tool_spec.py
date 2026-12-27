@@ -78,6 +78,21 @@ class TestLlamaIndex86HC(unittest.TestCase):
         with self.assertRaises(MCPClientError):
             spec.search_companies("Tencent")
 
+    def test_bank_eligibility_passes_lang_and_defaults_to_auto(self) -> None:
+        recorded: list[dict[str, Any]] = []
+
+        def fake_transport(endpoint: str, headers: dict[str, str], payload: dict[str, Any], timeout: float) -> dict[str, Any]:
+            recorded.append(payload)
+            return {"jsonrpc": "2.0", "id": 1, "result": {"content": [{"type": "text", "text": "OK"}]}}
+
+        spec = HKCompanyToolSpec(transport=fake_transport)
+        spec.assess_bank_account_eligibility(identifier="66820292", bank_target="ocbc", lang="sc")
+        self.assertEqual(recorded[0]["params"]["name"], "assess_bank_account_eligibility")
+        self.assertEqual(recorded[0]["params"]["arguments"]["lang"], "sc")
+
+        spec.assess_bank_account_eligibility(identifier="66820292", bank_target="hsbc")
+        self.assertEqual(recorded[1]["params"]["arguments"]["lang"], "auto")
+
 
 if __name__ == "__main__":
     unittest.main()

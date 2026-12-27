@@ -83,6 +83,7 @@ class HKCompanyToolSpec(BaseToolSpec):
         industry: str | None = None,
         has_mainland_entity: bool | None = None,
         annual_turnover_usd: str | None = None,
+        lang: str = "auto",
     ) -> str:
         """Free Hong Kong corporate bank account eligibility pre-screening and tariff comparison for HSBC HK and OCBC HK."""
         return self._call_mcp(
@@ -92,6 +93,7 @@ class HKCompanyToolSpec(BaseToolSpec):
             industry=industry,
             has_mainland_entity=has_mainland_entity,
             annual_turnover_usd=annual_turnover_usd,
+            lang=lang,
         )
 
     def _call_mcp(self, name: str, **arguments: Any) -> str:
