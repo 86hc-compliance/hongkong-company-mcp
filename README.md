@@ -154,10 +154,10 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 
 ## Install as Agent Skills (ClawHub & skills.sh)
 
-Use the 7 packaged Hong Kong company & KYB Agent Skills directly in OpenClaw, Claude Code, Cursor, or any `SKILL.md`-compatible agent runtime (zero API key required to try):
+Use the 7 packaged trilingual (EN / SC / TC) Hong Kong company & KYB Agent Skills directly in OpenClaw, Claude Code, Cursor, or any `SKILL.md`-compatible agent runtime (zero API key required to try):
 
 ```bash
-# Install all 7 skills via skills.sh (GitHub source)
+# Install all 7 trilingual skills via skills.sh (GitHub source)
 npx skills add 86hc-compliance/hongkong-company-mcp
 
 # Install via ClawHub (English flagship skill or Bundle Plugin)

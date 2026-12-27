@@ -141,20 +141,21 @@
 
 ## 安装为 Agent Skills（ClawHub 与 skills.sh）
 
-可在 OpenClaw、Claude Code、Cursor 等兼容 `SKILL.md` 的智能体环境中直接一键安装以下 7 个香港公司专项技能（含 5 个英文/简体技能及 2 个香港繁体技能，免 Key 即可试用，全部通过 `ClawScan` 安全校验）：
+可在 OpenClaw、Claude Code、Cursor 等兼容 `SKILL.md` 的智能体环境中直接一键安装以下 7 个三语（英 / 简 / 繁）香港公司专项技能（免 Key 即可试用，全部通过 `ClawScan` 安全校验）：
 
 ```bash
-# 通过 skills.sh 从 GitHub 一键安装全部 7 个技能
+# 通过 skills.sh 从 GitHub 一键安装全部 7 个三语技能
 npx skills add 86hc-compliance/hongkong-company-mcp
 
-# 通过 ClawHub 按场景单独安装
+# 通过 ClawHub 按场景单独安装或一键安装三语合集组合插件
+clawhub install 86hc-hongkong-company       # 三语合集组合插件（含 7 个技能 + 远程 MCP）
 clawhub install hongkong-company-kyb        # 英文 / 跨境 KYB 全能版
 clawhub install hk-company-search-zh        # 香港公司查册与商业登记核验（简体）
 clawhub install hk-company-registration-zh  # 香港公司注册核名与设立官费测算（简体）
 clawhub install hk-bank-account-opening-zh  # 香港银行开户预审与 SWIFT 代码速查（简体）
 clawhub install hk-annual-return-tax-zh     # 周年申报（NAR1）与利得税两级制速算（简体）
-clawhub install hk-company-search-tc        # 香港公司查冊與監管牌照名冊（香港繁體）
-clawhub install hk-company-compliance-tc    # 註冊核名、NAR1、利得稅與銀行開戶預審（香港繁體）
+clawhub install hk-company-search-tc        # 繁體：香港公司查冊、商業登記證核驗與監管牌照名冊
+clawhub install hk-company-compliance-tc    # 繁體：香港公司註冊核名、周年申報（NAR1）、利得稅與銀行開戶預審
 ```
 
 - **ClawHub 官方主页（`@86hc`）**：[https://clawhub.ai/86hc](https://clawhub.ai/86hc) · **组合插件**：[86hc-hongkong-company](https://clawhub.ai/86hc/plugins/86hc-hongkong-company)
