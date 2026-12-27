@@ -4,12 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: SemVer version to publish (e.g. 1.4.1)
+        description: SemVer version to publish (e.g. 1.5.0)
         required: true
         type: string
-  push:
-    tags:
-      - 'clawhub-plugin-v*'
 
 permissions:
   id-token: write
@@ -31,11 +28,7 @@ jobs:
         id: ver
         shell: bash
         run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            VERSION="${{ inputs.version }}"
-          else
-            VERSION="${GITHUB_REF_NAME#clawhub-plugin-v}"
-          fi
+          VERSION="${{ inputs.version }}"
           if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Invalid SemVer version: $VERSION" >&2
             exit 1
@@ -46,7 +39,6 @@ jobs:
         shell: bash
         run: |
           npx -y clawhub@latest package publish plugins/86hc-hongkong-company \
-            --owner 86hc \
             --version "${{ steps.ver.outputs.version }}" \
             --source-repo 86hc-compliance/hongkong-company-mcp \
             --source-commit "${{ github.sha }}" \
