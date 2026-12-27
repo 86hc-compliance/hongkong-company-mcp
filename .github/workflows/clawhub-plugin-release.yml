@@ -42,6 +42,6 @@ jobs:
             --version "${{ steps.ver.outputs.version }}" \
             --source-repo 86hc-compliance/hongkong-company-mcp \
             --source-commit "${{ github.sha }}" \
-            --source-ref main \
+            --source-ref "${{ github.ref }}" \
             --source-path plugins/86hc-hongkong-company \
             --json
