@@ -1,14 +1,12 @@
 ---
 name: hk-annual-return-tax-zh
-description: 香港公司周年申报（俗称年审）、利得税两级制速算与续期下单工具（86HC）：包含本地离线利得税（8.25%/16.5%）、Form NAR1 42 天逾期较高登记费用阶梯（HK$ 105–3,480）与法定表格期限查询（零联网）；在线免费核查公司真实周年日与已同步 ICRIS NAR1 存档状态；在获得用户明确确认并附加 --confirm 后，亦支持创建港币付费周年申报及商业登记证（BRC）续期订单、发送联系人姓名/电话/电邮并生成 Alipay/Stripe 支付链接至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc。触发词：香港公司年审、周年申报表 NAR1、香港税务、香港利得税计算、商业登记证续期、香港公司变更、撤销注册 NDR1。
-version: 1.0.3
+description: "香港公司周年申报（俗称年审）、利得税两级制速算与续期下单工具（86HC）：包含本地离线利得税（8.25%/16.5%）、Form NAR1 42 天逾期较高登记费用阶梯（HK$ 105–3,480）与法定表格期限查询（零联网）；在线免费核查公司真实周年日与已同步 ICRIS NAR1 存档状态；在获得用户明确确认并附加 --confirm 后，亦支持创建港币付费周年申报及商业登记证（BRC）续期订单、发送联系人姓名/电话/电邮并生成 Alipay/Stripe 支付链接至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc。触发词：香港公司年审、周年申报表 NAR1、香港税务、香港利得税计算、商业登记证续期、香港公司变更、撤销注册 NDR1。"
 license: MIT
-homepage: https://www.86hc.com/company-annual-return
-permissions:
-  - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
-  - "file: read-only access to bundled data/hk-cr-statutory-forms.json; no local user files read or written"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc (HTTP 3xx redirects blocked); profits-tax, nar1-calc, and forms make zero network calls"
-  - "execution: local Python 3 stdlib CLI (scripts/hk_annual_tax_cli.py); paid order creation (order) requires explicit user confirmation and --confirm"
+compatibility: "Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, OpenClaw, Tencent WorkBuddy, Trae (Python 3.8+ stdlib)"
+metadata:
+  version: "1.4.6"
+  author: "HC BUSINESS LIMITED (86hc.com · BRN 66820292 · TCSP Licence TC006431)"
+  homepage: "https://www.86hc.com/company-annual-return"
 ---
 
 # 香港公司周年申报（年审）、利得税速算与续期下单（86HC）

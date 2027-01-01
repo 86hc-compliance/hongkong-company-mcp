@@ -2,9 +2,7 @@
   "mcpServers": {
     "hongkong-company": {
       "type": "http",
-      "url": "https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc",
-      "description": "86HC Hosted MCP Server (Zero-Key free tier; optional OAuth 2.1 at https://www.86hc.com/mcp/oauth).",
-      "auth": "none"
+      "url": "https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc"
     }
   }
 }

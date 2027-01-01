@@ -1,9 +1,7 @@
 {
   "name": "86hc-hongkong-company",
-  "version": "1.5.1",
+  "version": "1.4.6",
   "homepage": "https://www.86hc.com/",
-  "privacyPolicyUrl": "https://www.86hc.com/privacy-policy",
-  "termsOfServiceUrl": "https://www.86hc.com/terms-of-service",
   "description": "Trilingual (EN / SC / TC) Hong Kong company search (3.94M+ entities), 8-digit BRN/UBI KYB, Cap. 622 incorporation name check, Form NAR1 Annual Return deadlines, and HSBC/OCBC bank account pre-screening via 86HC hosted MCP (zero-key free tier).",
   "author": {
     "name": "HC BUSINESS LIMITED (86HC)",

@@ -1,14 +1,12 @@
 ---
 name: hk-company-registration-zh
 description: "香港公司注册核名、离岸公司设立费用测算与香港公司秘书合规助手（86HC）：包含本地离线 2026/27 年度法团成立表格（Form NNC1 电子 HK$ 1,545）与一年期商业登记证（BRC HK$ 2,350，合计官费 HK$ 3,895）明细试算及香港前 50 高密度商业大厦地址核查（零联网）；在线免费核名仅将拟用中英文公司名称通过 HTTPS 发送至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc（无付费下单或个人证件上传）。触发词：香港公司注册、注册香港公司、离岸公司、香港公司秘书、香港公司核名、NNC1、商业登记证费用、注册办事处地址。"
-version: 1.0.4
 license: MIT
-homepage: https://www.86hc.com/company-incorporation
-permissions:
-  - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
-  - "file: read-only access to bundled data/hk-buildings-top50.json; no local user files read or written"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc for name-check only (HTTP 3xx redirects blocked); fee-quote and building-check make zero network calls"
-  - "execution: local Python 3 stdlib CLI (scripts/hk_registration_cli.py); no paid order or submission commands"
+compatibility: "Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, OpenClaw, Tencent WorkBuddy, Trae (Python 3.8+ stdlib)"
+metadata:
+  version: "1.4.6"
+  author: "HC BUSINESS LIMITED (86hc.com · BRN 66820292 · TCSP Licence TC006431)"
+  homepage: "https://www.86hc.com/company-incorporation"
 ---
 
 # 香港公司注册核名与设立费用测算（86HC）

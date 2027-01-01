@@ -1,13 +1,12 @@
 ---
 name: hk-company-search-zh
 description: "香港公司查册、商业登记证核验与官方文件调阅下单工具（86HC）：包含本地离线 8 位 BRN/UBI 与旧制 7 位 CR No. 校验，直连 86hc.com 查询 394.3 万+ 香港法团、曾用名、注册办事处地址及真实 ICRIS 存档文件索引（免 Key 免费试用）；在获得用户明确确认并附加 --confirm 后，亦支持创建港币付费 ICRIS 影像纪录或商业信用报告调阅订单、发送接收邮箱并生成 Alipay/Stripe 支付链接。触发词：香港公司查册、香港公司查询、商业登记证、BRN 查询、ICRIS 存档调阅、香港企业信用查询。"
-version: 1.0.4
 license: MIT
-homepage: https://www.86hc.com/company-search
-permissions:
-  - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc (HTTP 3xx redirects blocked); validate-id makes zero network calls"
-  - "execution: local Python 3 stdlib CLI (scripts/hk_search_cli.py); paid order creation (order-filing) requires explicit user confirmation and --confirm"
+compatibility: "Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, OpenClaw, Tencent WorkBuddy, Trae (Python 3.8+ stdlib)"
+metadata:
+  version: "1.4.6"
+  author: "HC BUSINESS LIMITED (86hc.com · BRN 66820292 · TCSP Licence TC006431)"
+  homepage: "https://www.86hc.com/company-search"
 ---
 
 # 香港公司查册、商业登记核验与文件调阅（86HC）

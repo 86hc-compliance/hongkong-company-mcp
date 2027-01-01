@@ -1,14 +1,12 @@
 ---
 name: hk-company-search-tc
 description: "香港公司查冊、香港公司註冊處（ICRIS）存檔索引、商業登記證核驗及法定監管牌照名冊工具（恒誠 86HC）：內置本地離線 8 位 BRN / UBI 與舊制 7 位 CR No. 校驗，以及 12 類核心香港法定監管機構公眾紀錄冊目錄查詢（TCSP、SFC、HKMA、MSO、IA 等，零聯網）；網上免 Key 實時檢索 394.3 萬+ 間香港法團、曾用名、註冊辦事處地址及真實 ICRIS 存檔索引；在獲用戶明確確認並附加 --confirm 後，亦支援建立港幣付費 ICRIS 文件影像紀錄或商業信用報告調閱訂單、傳送接收電郵並產生 AlipayHK / Alipay / Stripe 付款連結至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc。觸發詞：香港公司查冊、公司註冊處、商業登記證、香港商業登記、香港公司、監管牌照、TCSP、ICRIS 查冊、BRN 查詢。"
-version: 1.0.1
 license: MIT
-homepage: https://www.86hc.com/tc/company-search
-permissions:
-  - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
-  - "file: read-only access to bundled data/hk-regulatory-authorities.json; no local user files read or written"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc (HTTP 3xx redirects blocked); validate-id and regulator make zero network calls"
-  - "execution: local Python 3 stdlib CLI (scripts/hk_search_tc_cli.py); paid order creation (order-filing) requires explicit user confirmation and --confirm"
+compatibility: "Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, OpenClaw, Tencent WorkBuddy, Trae (Python 3.8+ stdlib)"
+metadata:
+  version: "1.4.6"
+  author: "HC BUSINESS LIMITED (86hc.com · BRN 66820292 · TCSP Licence TC006431)"
+  homepage: "https://www.86hc.com/tc/company-search"
 ---
 
 # 香港公司查冊、商業登記證核驗與監管牌照查詢（86HC 恒誠）

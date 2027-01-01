@@ -1,13 +1,14 @@
 ---
 name: hongkong-company-kyb
 description: "Search 3.94M+ Hong Kong companies, check Cap. 622 Hong Kong company registration and incorporation names, verify 8-digit BRN/UBI (IRS Form W-8BEN-E Foreign TIN), inspect Form NAR1 Annual Return and Hong Kong company secretary compliance deadlines, pre-screen HSBC/OCBC corporate bank account eligibility, and inspect official ICRIS filing indexes via 86HC MCP (zero-key free tier). Also supports, strictly after explicit user confirmation and --confirm, creating paid HKD ICRIS filing or Form NAR1 renewal orders, generating Alipay/Stripe payment or API credit top-up links, and submitting Stage 1 bank pre-screening applications transmitting applicant contact details to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc."
-version: 1.4.6
 license: MIT
-homepage: https://www.86hc.com/en/due-diligence
-permissions:
-  - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc (HTTP 3xx redirects blocked)"
-  - "execution: local Python 3 stdlib CLI (scripts/hk_company_cli.py); paid orders, credit top-ups, and application submissions require explicit user confirmation and --confirm"
+compatibility: "Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, OpenClaw, Tencent WorkBuddy, Trae (Python 3.8+ stdlib)"
+metadata:
+  version: "1.4.6"
+  author: "HC BUSINESS LIMITED (86hc.com · BRN 66820292 · TCSP Licence TC006431)"
+  homepage: "https://www.86hc.com/en/due-diligence"
+  mcp_registry: "com.86hc/hongkong-company"
+  openclaw: "{\"primaryEnv\":\"HC86_API_KEY\"}"
 ---
 
 # 86HC — Hong Kong Company KYB, Filing, Orders & Compliance Skill

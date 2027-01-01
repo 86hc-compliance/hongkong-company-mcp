@@ -1,11 +1,11 @@
 {
   "dataset": "Hong Kong Licensed Banks Clearing Codes & SWIFT BIC Directory",
   "maintainer": {
-    "legal_name": "HC BUSINESS LIMITED (恒誠商務有限公司)",
+    "legal_name": "HC BUSINESS LIMITED (恒诚商务有限公司)",
     "brand": "86HC (86hc.com)",
     "tcsp_licence": "TC006431",
     "brn": "66820292",
-    "portal_url": "https://www.86hc.com/tc/open-bank-account"
+    "portal_url": "https://www.86hc.com/open-bank-account"
   },
   "regulatory_authority": "Hong Kong Monetary Authority (HKMA) & Hong Kong Interbank Clearing Limited (HKICL)",
   "updated_at": "2026-10-18",
@@ -31,7 +31,7 @@
       "name_en": "Bank of China (Hong Kong) Limited",
       "short_name": "BOCHK",
       "category": "Licensed Bank (Note-issuing Bank & RMB Clearing Bank)",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-boc-hk-account"
     },
     {
@@ -42,7 +42,7 @@
       "name_en": "Standard Chartered Bank (Hong Kong) Limited",
       "short_name": "Standard Chartered HK",
       "category": "Licensed Bank (Note-issuing Bank)",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-standard-chartered-hk-account"
     },
     {
@@ -53,12 +53,12 @@
       "name_en": "Hang Seng Bank Limited",
       "short_name": "Hang Seng Bank",
       "category": "Licensed Bank",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-hang-seng-bank"
     },
     {
       "clearing_code": "035",
-      "swift_bic": "OCBCHKHHXXX",
+      "swift_bic": "WIHBHKHHXXX",
       "name_zh_hans": "华侨银行(香港)有限公司",
       "name_zh_hant": "華僑銀行(香港)有限公司",
       "name_en": "OCBC Bank (Hong Kong) Limited",
@@ -75,18 +75,18 @@
       "name_en": "DBS Bank (Hong Kong) Limited",
       "short_name": "DBS HK",
       "category": "Licensed Bank",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-dbs-hk-account"
     },
     {
-      "clearing_code": "006",
-      "swift_bic": "CITIHKHXXXX",
+      "clearing_code": "250",
+      "swift_bic": "CITIHKAXXXX",
       "name_zh_hans": "花旗银行(香港)有限公司",
       "name_zh_hant": "花旗銀行(香港)有限公司",
       "name_en": "Citibank (Hong Kong) Limited",
       "short_name": "Citibank HK",
       "category": "Licensed Bank",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-citibank-hk-account"
     },
     {
@@ -97,7 +97,7 @@
       "name_en": "The Bank of East Asia, Limited",
       "short_name": "BEA",
       "category": "Licensed Bank",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-bea-hk-account"
     },
     {
@@ -108,40 +108,40 @@
       "name_en": "CMB Wing Lung Bank Limited",
       "short_name": "CMB Wing Lung",
       "category": "Licensed Bank",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-cmb-wing-lung-bank"
     },
     {
       "clearing_code": "009",
-      "swift_bic": "CCBQHKAX",
+      "swift_bic": "CCBQHKAXXXX",
       "name_zh_hans": "中国建设银行(亚洲)股份有限公司",
       "name_zh_hant": "中國建設銀行(亞洲)股份有限公司",
       "name_en": "China Construction Bank (Asia) Corporation Limited",
       "short_name": "CCB Asia",
       "category": "Licensed Bank",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/ccb-asia-mobile-security-token-guide"
     },
     {
       "clearing_code": "387",
-      "swift_bic": "ZABKHKHHXXX",
+      "swift_bic": "AABLHKHHXXX",
       "name_zh_hans": "众安银行有限公司",
       "name_zh_hant": "眾安銀行有限公司",
       "name_en": "ZA Bank Limited",
       "short_name": "ZA Bank",
       "category": "Licensed Digital Bank",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-za-bank"
     },
     {
       "clearing_code": "389",
-      "swift_bic": "MOXBHKHHXXX",
+      "swift_bic": "MOXBHKHKXXX",
       "name_zh_hans": "Mox Bank Limited",
       "name_zh_hant": "Mox Bank Limited",
       "name_en": "Mox Bank Limited",
       "short_name": "Mox Bank",
       "category": "Licensed Digital Bank",
-      "onboarding_portal_url": "https://www.86hc.com/tc/open-bank-account",
+      "onboarding_portal_url": "https://www.86hc.com/open-bank-account",
       "guide_url": "https://www.86hc.com/banking-guides/open-mox-bank-account"
     }
   ]

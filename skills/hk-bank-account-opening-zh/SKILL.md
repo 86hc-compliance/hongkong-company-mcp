@@ -1,14 +1,12 @@
 ---
 name: hk-bank-account-opening-zh
-description: 香港银行开户预审与 SWIFT 结算码速查工具（86HC）：包含本地离线 12 家香港商业银行与数字银行 3 位银行编号及 SWIFT BIC 查询（零联网）；在线免费评估汇丰香港（HSBC HK）与华侨银行（香港）（OCBC HK）开户资格（所有在线 assess 请求向 86hc.com 发送前均须告知用户并加 --confirm-send）；在获得用户明确确认并附加 --confirm 后，亦支持提交第一阶段银行开户预审申请单并传输申请人姓名、电话与电邮至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc，并在加 --confirm-send 确认后通过申请单号及可选电话/电邮/查询令牌查询预审进度。触发词：香港银行开户、银行开户、香港公司开户、汇丰开户、华侨银行开户、香港银行 SWIFT、银行编号查询。
-version: 1.0.4
+description: "香港银行开户预审与 SWIFT 结算码速查工具（86HC）：包含本地离线 12 家香港商业银行与数字银行 3 位银行编号及 SWIFT BIC 查询（零联网）；在线免费评估汇丰香港（HSBC HK）与华侨银行（香港）（OCBC HK）开户资格（所有在线 assess 请求向 86hc.com 发送前均须告知用户并加 --confirm-send）；在获得用户明确确认并附加 --confirm 后，亦支持提交第一阶段银行开户预审申请单并传输申请人姓名、电话与电邮至 https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc，并在加 --confirm-send 确认后通过申请单号及可选电话/电邮/查询令牌查询预审进度。触发词：香港银行开户、银行开户、香港公司开户、汇丰开户、华侨银行开户、香港银行 SWIFT、银行编号查询。"
 license: MIT
-homepage: https://www.86hc.com/open-bank-account
-permissions:
-  - "env: optional HC86_API_KEY / HK_COMPANY_API_KEY (Bearer header sent exclusively to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc)"
-  - "file: read-only access to bundled data/hk-bank-clearing-swift-codes.json; no local user files read or written"
-  - "network: HTTPS POST strictly to hardcoded https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc (HTTP 3xx redirects blocked); swift-lookup and swift-list make zero network calls"
-  - "execution: local Python 3 stdlib CLI (scripts/hk_bank_cli.py); all online assess and status calls require --confirm-send, and submitting apply requires explicit user confirmation and --confirm"
+compatibility: "Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, OpenClaw, Tencent WorkBuddy, Trae (Python 3.8+ stdlib)"
+metadata:
+  version: "1.4.6"
+  author: "HC BUSINESS LIMITED (86hc.com · BRN 66820292 · TCSP Licence TC006431)"
+  homepage: "https://www.86hc.com/open-bank-account"
 ---
 
 # 香港银行开户预审与 SWIFT 结算码速查（86HC）
