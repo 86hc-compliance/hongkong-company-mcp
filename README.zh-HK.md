@@ -134,19 +134,30 @@
 
 ---
 
-## 安裝為 Agent Skills（ClawHub 與 skills.sh）
+## 安裝為 Agent Skills（RFC 8615 網域直連、Claude Code 插件市場、ClawHub 與 skills.sh）
 
-可於 OpenClaw、Claude Code、Cursor 等支援 `SKILL.md` 的智能體環境中一鍵安裝以下香港正宗繁體技能（免 Key 即可試用，全部通過 `ClawScan` 安全校驗）：
+可於 Claude Code、Cursor、Codex、Gemini CLI、Antigravity、Windsurf、OpenClaw、騰訊 WorkBuddy、Trae 等支援 `SKILL.md` 的智能體環境中一鍵安裝以下香港正宗繁體技能（免 Key 即可試用，全部通過 `ClawScan` 安全校驗）：
 
 ```bash
-# 透過 skills.sh 從 GitHub 安裝全部技能（含港繁旗艦版）
-npx skills add 86hc-compliance/hongkong-company-mcp
+# 方式一：直接從 86hc.com 網域安裝香港繁體技能包（RFC 8615 自動探索，SHA-256 完整性校驗）
+npx -y skills add https://www.86hc.com/tc --skill hk-company-search-tc --skill hk-company-compliance-tc
 
-# 透過 ClawHub 按場景安裝香港繁體旗艦版
+# 方式二：Claude Code 二合一插件包（一次安裝遠端 MCP + 7 款三語技能）
+/plugin marketplace add 86hc-compliance/hongkong-company-mcp
+/plugin install 86hc-hongkong-company@86hc-compliance
+
+# 方式三：透過 skills.sh 從 GitHub 或 Gitee 安裝全部技能（含港繁旗艦版）
+npx -y skills add 86hc-compliance/hongkong-company-mcp
+npx -y skills add https://gitee.com/hc-compliance/hongkong-company-mcp
+
+# 方式四：透過 ClawHub 按場景安裝香港繁體旗艦版
 clawhub install hk-company-search-tc      # 香港公司查冊、商業登記證核驗與監管牌照名冊
 clawhub install hk-company-compliance-tc  # 註冊核名、周年申報（NAR1）、利得稅及銀行開戶預審
 ```
 
+- **RFC 8615 自動探索清單**：[`https://www.86hc.com/.well-known/agent-skills/index.json`](https://www.86hc.com/.well-known/agent-skills/index.json)
+- **Claude 網頁版 / 桌面版與本地 IDE 離線 ZIP 包**：[`hk-company-search-tc.zip`（單技能上載）](https://www.86hc.com/.well-known/agent-skills/packages/hk-company-search-tc.zip) · [`86hc-skills-tc.zip`（香港繁體全套）](https://www.86hc.com/.well-known/agent-skills/packages/86hc-skills-tc.zip) · [`86hc-skills-all.zip`（三語 7 技能合集）](https://www.86hc.com/.well-known/agent-skills/packages/86hc-skills-all.zip)
+- **單文件 `SKILL.md` 直連**：[繁體 (`/tc/skill.md`)](https://www.86hc.com/tc/skill.md) · [简体 (`/skill.md`)](https://www.86hc.com/skill.md) · [English (`/en/skill.md`)](https://www.86hc.com/en/skill.md)
 - **ClawHub 官方主頁（`@86hc`）**：[https://clawhub.ai/86hc](https://clawhub.ai/86hc) · **組合插件**：[86hc-hongkong-company](https://clawhub.ai/86hc/plugins/86hc-hongkong-company)
 - **香港繁體技能**：[`hk-company-search-tc`](https://clawhub.ai/86hc/skills/hk-company-search-tc) · [`hk-company-compliance-tc`](https://clawhub.ai/86hc/skills/hk-company-compliance-tc)
 

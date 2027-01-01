@@ -139,15 +139,23 @@
 
 ---
 
-## 安装为 Agent Skills（ClawHub 与 skills.sh）
+## 安装为 Agent Skills（RFC 8615 官网直连、Claude Code 插件市场、ClawHub 与 skills.sh）
 
-可在 OpenClaw、Claude Code、Cursor 等兼容 `SKILL.md` 的智能体环境中直接一键安装以下 7 个三语（英 / 简 / 繁）香港公司专项技能（免 Key 即可试用，全部通过 `ClawScan` 安全校验）：
+可在 Claude Code、Cursor、Codex、Gemini CLI、Antigravity、Windsurf、OpenClaw、腾讯 WorkBuddy、Trae、通义灵码等兼容 `SKILL.md` 的智能体环境中直接一键安装以下 7 个三语（英 / 简 / 繁）香港公司专项技能（免 Key 即可试用，全部通过 `ClawScan` 安全校验）：
 
 ```bash
-# 通过 skills.sh 从 GitHub 一键安装全部 7 个三语技能
-npx skills add 86hc-compliance/hongkong-company-mcp
+# 方式一：直接从 86hc.com 官网域名安装（RFC 8615 自动发现，SHA-256 校验，国内免连 GitHub）
+npx -y skills add https://www.86hc.com --skill hk-company-search-zh --skill hk-company-registration-zh --skill hk-bank-account-opening-zh --skill hk-annual-return-tax-zh
 
-# 通过 ClawHub 按场景单独安装或一键安装三语合集组合插件
+# 方式二：Claude Code 二合一插件包（一次安装远程 MCP + 7 款三语技能）
+/plugin marketplace add 86hc-compliance/hongkong-company-mcp
+/plugin install 86hc-hongkong-company@86hc-compliance
+
+# 方式三：通过 Gitee 国内镜像或 GitHub 一键安装全部 7 个三语技能
+npx -y skills add https://gitee.com/hc-compliance/hongkong-company-mcp
+npx -y skills add 86hc-compliance/hongkong-company-mcp
+
+# 方式四：通过 ClawHub 按场景单独安装或一键安装三语合集组合插件
 clawhub install 86hc-hongkong-company       # 三语合集组合插件（含 7 个技能 + 远程 MCP）
 clawhub install hongkong-company-kyb        # 英文 / 跨境 KYB 全能版
 clawhub install hk-company-search-zh        # 香港公司查册与商业登记核验（简体）
@@ -158,6 +166,9 @@ clawhub install hk-company-search-tc        # 繁體：香港公司查冊、商�
 clawhub install hk-company-compliance-tc    # 繁體：香港公司註冊核名、周年申報（NAR1）、利得稅與銀行開戶預審
 ```
 
+- **RFC 8615 自动发现索引**：[`https://www.86hc.com/.well-known/agent-skills/index.json`](https://www.86hc.com/.well-known/agent-skills/index.json)
+- **Claude 网页版 / 桌面端与本地 IDE 离线 ZIP 包**：[`hk-company-search-zh.zip`（单技能上传）](https://www.86hc.com/.well-known/agent-skills/packages/hk-company-search-zh.zip) · [`86hc-skills-sc.zip`（简体 4 技能合集）](https://www.86hc.com/.well-known/agent-skills/packages/86hc-skills-sc.zip) · [`86hc-skills-all.zip`（三语 7 技能全集）](https://www.86hc.com/.well-known/agent-skills/packages/86hc-skills-all.zip)
+- **单文件 `SKILL.md` 直链**：[简体 (`/skill.md`)](https://www.86hc.com/skill.md) · [繁體 (`/tc/skill.md`)](https://www.86hc.com/tc/skill.md) · [English (`/en/skill.md`)](https://www.86hc.com/en/skill.md)
 - **ClawHub 官方主页（`@86hc`）**：[https://clawhub.ai/86hc](https://clawhub.ai/86hc) · **组合插件**：[86hc-hongkong-company](https://clawhub.ai/86hc/plugins/86hc-hongkong-company)
 - **香港繁体技能**：[`hk-company-search-tc`](https://clawhub.ai/86hc/skills/hk-company-search-tc) · [`hk-company-compliance-tc`](https://clawhub.ai/86hc/skills/hk-company-compliance-tc)
 

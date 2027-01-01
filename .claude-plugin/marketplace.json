@@ -1,0 +1,38 @@
+{
+  "name": "86hc-compliance",
+  "owner": {
+    "name": "HC BUSINESS LIMITED (86HC · Licensed TCSP TC006431)",
+    "email": "support@86hc.com",
+    "url": "https://www.86hc.com"
+  },
+  "metadata": {
+    "description": "Official 86HC Hong Kong corporate search, ICRIS statutory filings, Form NNC1 incorporation name check, Form NAR1 annual return compliance, and HSBC/OCBC bank KYC pre-screening MCP & Trilingual Agent Skills marketplace.",
+    "version": "1.4.6"
+  },
+  "plugins": [
+    {
+      "name": "86hc-hongkong-company",
+      "source": "./plugins/86hc-hongkong-company",
+      "description": "One-install Hosted MCP Server (https://www.86hc.com/mcp) + 7 Trilingual (EN / SC / TC) Hong Kong Company KYB, Incorporation, Annual Return & Corporate Banking Agent Skills.",
+      "version": "1.4.6",
+      "author": {
+        "name": "HC BUSINESS LIMITED (86hc.com)",
+        "url": "https://www.86hc.com"
+      },
+      "homepage": "https://www.86hc.com/en/due-diligence",
+      "repository": "https://github.com/86hc-compliance/hongkong-company-mcp",
+      "license": "MIT",
+      "keywords": [
+        "hong-kong",
+        "company-search",
+        "kyb",
+        "icris",
+        "brn",
+        "w-8ben-e",
+        "annual-return",
+        "corporate-banking",
+        "mcp"
+      ]
+    }
+  ]
+}

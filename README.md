@@ -152,19 +152,30 @@ Official multi-arch container image published on Docker Hub ([`86hc/hongkong-com
 
 ---
 
-## Install as Agent Skills (ClawHub & skills.sh)
+## Install as Agent Skills (RFC 8615 Domain Discovery, Claude Code Marketplace, ClawHub & skills.sh)
 
-Use the 7 packaged trilingual (EN / SC / TC) Hong Kong company & KYB Agent Skills directly in OpenClaw, Claude Code, Cursor, or any `SKILL.md`-compatible agent runtime (zero API key required to try):
+Use the 7 packaged trilingual (EN / SC / TC) Hong Kong company & KYB Agent Skills directly in Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, OpenClaw, Tencent WorkBuddy, Trae, or any `SKILL.md`-compatible agent runtime (zero API key required to try):
 
 ```bash
-# Install all 7 trilingual skills via skills.sh (GitHub source)
-npx skills add 86hc-compliance/hongkong-company-mcp
+# Method A: Install directly from 86hc.com via RFC 8615 Well-Known Discovery (SHA-256 verified, no GitHub needed)
+npx -y skills add https://www.86hc.com --skill hongkong-company-kyb
 
-# Install via ClawHub (English flagship skill or Bundle Plugin)
+# Method B: Claude Code All-in-One Plugin Bundle (Remote MCP + all 7 trilingual skills)
+/plugin marketplace add 86hc-compliance/hongkong-company-mcp
+/plugin install 86hc-hongkong-company@86hc-compliance
+
+# Method C: Install all 7 trilingual skills via skills.sh (GitHub or Gitee source)
+npx -y skills add 86hc-compliance/hongkong-company-mcp
+npx -y skills add https://gitee.com/hc-compliance/hongkong-company-mcp
+
+# Method D: Install via ClawHub (English flagship skill or Bundle Plugin)
 clawhub install hongkong-company-kyb
 clawhub install 86hc-hongkong-company
 ```
 
+- **RFC 8615 Discovery Index**: [`https://www.86hc.com/.well-known/agent-skills/index.json`](https://www.86hc.com/.well-known/agent-skills/index.json)
+- **Claude.ai / Claude Desktop Upload ZIPs**: [`hongkong-company-kyb.zip`](https://www.86hc.com/.well-known/agent-skills/packages/hongkong-company-kyb.zip) · [`86hc-skills-all.zip`](https://www.86hc.com/.well-known/agent-skills/packages/86hc-skills-all.zip)
+- **Single-File `SKILL.md` Endpoints**: [English (`/en/skill.md`)](https://www.86hc.com/en/skill.md) · [繁體中文 (`/tc/skill.md`)](https://www.86hc.com/tc/skill.md) · [简体中文 (`/skill.md`)](https://www.86hc.com/skill.md)
 - **ClawHub Profile (`@86hc`)**: [https://clawhub.ai/86hc](https://clawhub.ai/86hc) · **Bundle Plugin**: [86hc-hongkong-company](https://clawhub.ai/86hc/plugins/86hc-hongkong-company)
 - **Skills**: [`hongkong-company-kyb`](https://clawhub.ai/86hc/skills/hongkong-company-kyb) · [`hk-company-search-zh`](https://clawhub.ai/86hc/skills/hk-company-search-zh) · [`hk-company-registration-zh`](https://clawhub.ai/86hc/skills/hk-company-registration-zh) · [`hk-bank-account-opening-zh`](https://clawhub.ai/86hc/skills/hk-bank-account-opening-zh) · [`hk-annual-return-tax-zh`](https://clawhub.ai/86hc/skills/hk-annual-return-tax-zh) · [`hk-company-search-tc`](https://clawhub.ai/86hc/skills/hk-company-search-tc) · [`hk-company-compliance-tc`](https://clawhub.ai/86hc/skills/hk-company-compliance-tc)
 

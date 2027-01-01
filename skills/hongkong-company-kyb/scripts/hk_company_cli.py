@@ -45,7 +45,7 @@ def _call_mcp(tool_name: str, tool_args: dict[str, Any]) -> int:
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "86HC-Agent-Skill-CLI/1.4.3 (+https://www.86hc.com/en/due-diligence)",
+        "User-Agent": "86HC-Agent-Skill-CLI/1.4.6 (+https://www.86hc.com/en/due-diligence)",
     }
     api_key = _get_api_key()
     if api_key:

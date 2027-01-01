@@ -1,7 +1,7 @@
 ---
 name: hongkong-company-kyb
 description: "Search 3.94M+ Hong Kong companies, check Cap. 622 Hong Kong company registration and incorporation names, verify 8-digit BRN/UBI (IRS Form W-8BEN-E Foreign TIN), inspect Form NAR1 Annual Return and Hong Kong company secretary compliance deadlines, pre-screen HSBC/OCBC corporate bank account eligibility, and inspect official ICRIS filing indexes via 86HC MCP (zero-key free tier). Also supports, strictly after explicit user confirmation and --confirm, creating paid HKD ICRIS filing or Form NAR1 renewal orders, generating Alipay/Stripe payment or API credit top-up links, and submitting Stage 1 bank pre-screening applications transmitting applicant contact details to https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc."
-version: 1.4.5
+version: 1.4.6
 license: MIT
 homepage: https://www.86hc.com/en/due-diligence
 permissions:
@@ -33,6 +33,7 @@ Verify Hong Kong corporate counterparties, check proposed company names under th
 | :--- | :--- | :--- |
 | **Streamable HTTP MCP (Recommended)** | `https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc` *(shortcut: `https://www.86hc.com/mcp`)* | Zero-Key free tier (`Authorization: Bearer hkq_live_...` optional) |
 | **OAuth 2.1 One-Click MCP** | `https://www.86hc.com/mcp/oauth` | RFC 9728 / 8414 / 7591 DCR + PKCE `S256` (Claude, ChatGPT, Cursor, VS Code) |
+| **RFC 8615 Well-Known Skill Discovery** | `npx skills add https://www.86hc.com` | Cryptographically verified via `/.well-known/agent-skills/index.json` |
 | **Bundled Zero-Dep Python CLI** | `python3 scripts/hk_company_cli.py <command>` | Zero-Key free tier (optional `HC86_API_KEY`) |
 | **Local STDIO (NPX, pinned)** | `npx -y hongkong-company-mcp@1.4.0` | Optional `HC86_API_KEY` |
 | **Local STDIO (UVX / PyPI, pinned)** | `uvx hongkong-company-mcp==1.4.0` | Optional `HC86_API_KEY` |
